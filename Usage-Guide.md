@@ -15,5 +15,5 @@ Alternatively, the report can be provided as a file rather than being hosted onl
 1. Preparing report: 
 Preparing a report for the web-hosted option simply means making the report available online via a public web link. It does not matter how or with what tool the report is hosted—as long as it is accessible through a direct URL (e.g., [report.json](https://report.oaebudt.think-it.io/report.json)).
 
-Note: For the scope of the PoC, the report must be publicly accessible without requiring credentials or any authentication mechanism. However, in a real-world scenario, the link should be protected using appropriate security measures, and the necessary implementation should be added to the connector to support protected HTTP link mechanisms.
+> Note: For the scope of the PoC, the report must be publicly accessible without requiring credentials or any authentication mechanism. However, in a real-world scenario, the link should be protected using appropriate security measures, and the necessary implementation should be added to the connector to support protected HTTP link mechanisms.
 
