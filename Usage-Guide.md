@@ -10,5 +10,6 @@ The publisher can host the report on their own web server and create an asset re
 * File-based report:
 Alternatively, the report can be provided as a file rather than being hosted online. In this case, the publisher uploads the file directly into the dataspace through an API call. For now, only the JSON format is supported in this approach.
 
-1. Web-hosted report:
+
+Web-hosted report:
 
