@@ -4,9 +4,9 @@ Since OAEBUDT dataspace connectors are based on [Eclipse Dataspace Components](h
 
 There are two ways to publish a report using the connectors supported by OAEBUDT for the scope of the PoC:
 
-Web-hosted report:
-The publisher can host the report on their own web server and create an asset representing it. This asset includes metadata describing the report, along with a data address (i.e., the report’s web address, e.g., [report.json](https://report.oaebudt.think-it.io/report.json)) that points to the hosted file. This data address is only shared with the recipient after a successful contract negotiation—it is not exposed during the catalog discovery phase.
+1. Web-hosted report:
+The publisher can host the report on their own web server and create an asset representing it. This asset includes metadata describing the report, along with a data address (i.e., the report’s web address, e.g., [report.json](https://report.oaebudt.think-it.io/report.json)) that points to the hosted file. This data address is only shared with the recipient after a successful contract negotiation—it is not exposed during the catalog discovery phase. In this approach, any file format is supported, as the recipient accesses the report directly through the provided web link. The format itself doesn't matter—as long as the report is accessible and readable via the link.
 
-File-based report:
-Alternatively, the report can be provided as a file rather than being hosted online. In this case, the publisher uploads the file directly into the dataspace through an API call. The request includes both the file and its associated metadata in the body of the API call.
+2. File-based report:
+Alternatively, the report can be provided as a file rather than being hosted online. In this case, the publisher uploads the file directly into the dataspace through an API call. For now, only the JSON format is supported in this approach.
 
