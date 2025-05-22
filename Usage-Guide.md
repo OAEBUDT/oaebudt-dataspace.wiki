@@ -31,7 +31,7 @@ In addition, you need the following information:
 
 - **Client ID**  
 - **Grant Type** (always set to `password`)  
-- **Token Endpoint URL**
+- **Token Endpoint HTTPS URL**
 
 The following example shows how to make the API call to retrieve a token using the `curl` tool in the command line:
 
