@@ -33,9 +33,7 @@ In addition, you need the following information:
 - **Grant Type** (always set to `password`)  
 - **Token Endpoint HTTPS URL**
 
-All these credentials and related information will be shared with each participant by the Thinki-it Team.
-***
-
+* All these credentials and related information will be shared with each participant by the Thinki-it Team.
 
 The following example shows how to make the API call to retrieve a token using the `curl` tool in the command line:
 
