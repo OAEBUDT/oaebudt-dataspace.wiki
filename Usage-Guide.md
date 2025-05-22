@@ -61,7 +61,9 @@ To use the web version without installing anything:
 * Go to [web.postman.co](https://web.postman.co/)
 * Sign in or sign up (you can use Google login to make it easier)
 * If redirected to the onboarding page (https://web.postman.co/onboarding/user), simply re-enter https://web.postman.co/ in the browser to skip onboarding. You will then arrive at the Postman home page:
-[![image](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)
+<a href="https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f">
+  <img src="https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f" width="600">
+</a>
 * Click "New Request" to start creating your API call. Here’s what the request editor looks like—this is where you can request an API call:
 [![image](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)
 * Now you can easily copy the API request command snippet and paste it into the URL field in Postman.<br>
