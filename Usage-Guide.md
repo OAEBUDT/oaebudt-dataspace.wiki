@@ -49,7 +49,7 @@ curl -X POST "https://<keycloak-url>/realms/<realm-name>/protocol/openid-connect
 > This command uses jq to format the JSON response. Make sure jq is installed on your machine, or remove | jq if it's not needed.
 Response :
 After making the token request, you'll receive a JSON response in your terminal that includes several fields. The most important among them is the access_token. Here’s an example of what the response might look like:
-![image](https://github.com/user-attachments/assets/dda76131-e4e8-4a1c-832b-4cbfb396d4d6)
+![image](https://github.com/user-attachments/assets/3e5777bd-47e9-491a-8969-94fef3730c3e)
 🎯 Once you've received the `access_token`, it becomes your key to authenticate any API request made to the connector endpoints. You will need this token to proceed with the next steps in the workflow, such as publishing a report via the connector API.
  
 💡 Tip: Use Postman Web (UI friendly tool) Instead of the Command Line<br>
