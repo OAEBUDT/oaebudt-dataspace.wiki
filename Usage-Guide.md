@@ -52,9 +52,9 @@ To use the web version without installing anything:
 * Go to [web.postman.co](https://web.postman.co/)
 * Sign in or sign up (you can use Google login to make it easier)
 * If redirected to the onboarding page (https://web.postman.co/onboarding/user), simply re-enter https://web.postman.co/ in the browser to skip onboarding. You will then arrive at the Postman home page:
-![image](https://github.com/user-attachments/assets/e86dfbea-5677-47c3-a343-32eef9d4d70f)
+![image](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)
 * Click "New Request" to start creating your API call. Here’s what the request editor looks like—this is where you can make your API call:
-![image](https://github.com/user-attachments/assets/bfa776b6-1a48-41bd-a9c2-546ccfaa6138)
+![image](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)
 ### 3. Partner Groups management:
 In this step, the publisher creates **Partner Groups** to organize participants into groups that define who can access or discover a report.
 This can be done at any time—even before the report is prepared—since it's only about setting up access control. Each group includes one or more participants. Later, when publishing an asset that represents the report, the publisher assigns the appropriate Partner Group to control who can discover and request access to the report.
