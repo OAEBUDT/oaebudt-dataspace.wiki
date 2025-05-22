@@ -35,7 +35,7 @@ In addition, you need the following information:
 
 > The Think-it Team is responsible for distributing all required credentials and associated details to each participant.
 
-The following example shows how to make the API call to retrieve a token using the `curl` tool in the command line:
+The following example shows how to make the API call to retrieve a token using the `[curl](https://curl.se/)` nd `[jq](https://github.com/jqlang/jq)` tool in the command line:
 
 ```bash
 curl -X POST "https://<keycloak-url>/realms/<realm-name>/protocol/openid-connect/token" \
@@ -44,8 +44,14 @@ curl -X POST "https://<keycloak-url>/realms/<realm-name>/protocol/openid-connect
   -d "client_id=<your-client-id>" \
   -d "client_secret=<your-client-secret>" \
   -d "username=<your-username>" \
-  -d "password=<your-password>"
+  -d "password=<your-password>" | jq
 ```
+> This command uses jq to format the JSON response. Make sure jq is installed on your machine, or remove | jq if it's not needed.
+Response :
+After making the token request, you'll receive a JSON response in your terminal that includes several fields. The most important among them is the access_token. Here’s an example of what the response might look like:
+<img width="1552" alt="Screenshot 2025-05-22 at 1 35 13 PM" src="https://github.com/user-attachments/assets/5ff64ecd-cd0f-474d-ad75-46db3c64d2fe" />
+🎯 Once you've received the `access_token`, it becomes your key to authenticate any API request made to the connector endpoints. You will need this token to proceed with the next steps in the workflow, such as publishing a report via the connector API.
+ 
 💡 Tip: Use Postman Web (UI friendly tool) Instead of the Command Line<br>
 If you're not familiar with the command line or don't want to install tools like curl, you can use [Postman](https://www.postman.com/), a user-friendly API client.<br>
 To use the web version without installing anything:
