@@ -68,6 +68,12 @@ To use the web version without installing anything:
 
 [![image](https://github.com/user-attachments/assets/f4a8149d-ea4f-4ccf-8f09-6f242e02594b)](https://github.com/user-attachments/assets/f4a8149d-ea4f-4ccf-8f09-6f242e02594b)
 
+After pasting the API request code into Postman, you will notice that the UI fields change automatically, especially the Body tab, reflecting the parameters defined in the API call you pasted. Click Send to execute the request. This will contact the identity provider (Keycloak) and return your access token.<br>
+The response should look like this:
+
+[![image](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)
+
+
 ### 3. Partner Groups management:
 In this step, the publisher creates **Partner Groups** to organize participants into groups that define who can access or discover a report.
 This can be done at any time—even before the report is prepared—since it's only about setting up access control. Each group includes one or more participants. Later, when publishing an asset that represents the report, the publisher assigns the appropriate Partner Group to control who can discover and request access to the report.
