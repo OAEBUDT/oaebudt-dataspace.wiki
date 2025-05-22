@@ -46,6 +46,20 @@ curl -X POST "https://<keycloak-url>/realms/<realm-name>/protocol/openid-connect
   -d "username=<your-username>" \
   -d "password=<your-password>"
 ```
+💡 Tip: Use Postman Web (UI friendly tool) Instead of the Command Line
+If you're not familiar with the command line or don't want to install tools like curl, you can use [Postman](https://www.postman.com/), a user-friendly API client.<br>
+To use the web version without installing anything:
+* Go to [web.postman.co](https://web.postman.co/)
+* Sign in or sign up (you can use Google login to make it easier)
+* If redirected to the onboarding page (https://web.postman.co/onboarding/user), simply re-enter https://web.postman.co/ in the browser to skip onboarding.
+You will then arrive at the Postman home page:
+![image](https://github.com/user-attachments/assets/e86dfbea-5677-47c3-a343-32eef9d4d70f)
+
+Click "New Request" to start creating your API call
+Here’s what the request editor looks like—this is where you can build your API call to retrieve a token:
+<img width="1552" alt="image" src="https://github.com/user-attachments/assets/91a695d9-c4a1-435a-a9b9-282248c14c71" />
+
+this is page is wat we need to nake an p=api using 
 
 ### 3. Partner Groups management:
 In this step, the publisher creates **Partner Groups** to organize participants into groups that define who can access or discover a report.
