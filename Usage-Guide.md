@@ -46,7 +46,7 @@ curl -X POST "https://<keycloak-url>/realms/<realm-name>/protocol/openid-connect
   -d "username=<your-username>" \
   -d "password=<your-password>"
 ```
-💡 Tip: Use Postman Web (UI friendly tool) Instead of the Command Line
+💡 Tip: Use Postman Web (UI friendly tool) Instead of the Command Line<br>
 If you're not familiar with the command line or don't want to install tools like curl, you can use [Postman](https://www.postman.com/), a user-friendly API client.<br>
 To use the web version without installing anything:
 * Go to [web.postman.co](https://web.postman.co/)
