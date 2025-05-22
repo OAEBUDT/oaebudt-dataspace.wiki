@@ -51,7 +51,7 @@ curl -X POST "https://<keycloak-url>/realms/<realm-name>/protocol/openid-connect
 Response :
 After making the token request, you'll receive a JSON response in your terminal that includes several fields. The most important among them is the access_token. Here’s an example of what the response might look like:
 
-![image](https://github.com/user-attachments/assets/9f69a69a-0cbf-491f-8174-66c70b6a94fe)
+![image](https://github.com/user-attachments/assets/98946cc1-a658-4b59-9df1-31c7e6ec39e3)
 
 Once you've received the `access_token`, it becomes your key to authenticate any API request made to the connector endpoints. You will need this token to proceed with the next steps in the workflow, such as publishing a report via the connector API.
  
