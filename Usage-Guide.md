@@ -33,7 +33,7 @@ In addition, you need the following information:
 - **Grant Type** (always set to `password`)  
 - **Token Endpoint HTTPS URL**
 
-> All these credentials and related information will be shared with each participant by the Think-it Team.
+> The Think-it Team is responsible for distributing all required credentials and associated details to each participant.
 
 The following example shows how to make the API call to retrieve a token using the `curl` tool in the command line:
 
