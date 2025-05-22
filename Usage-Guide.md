@@ -51,7 +51,7 @@ curl -X POST "https://<keycloak-url>/realms/<realm-name>/protocol/openid-connect
 Response :
 After making the token request, you'll receive a JSON response in your terminal that includes several fields. The most important among them is the access_token. Here’s an example of what the response might look like:
 
-![image](https://github.com/user-attachments/assets/98946cc1-a658-4b59-9df1-31c7e6ec39e3)
+[![image](https://github.com/user-attachments/assets/98946cc1-a658-4b59-9df1-31c7e6ec39e3)](https://github.com/user-attachments/assets/98946cc1-a658-4b59-9df1-31c7e6ec39e3)
 
 Once you've received the `access_token`, it becomes your key to authenticate any API request made to the connector endpoints. You will need this token to proceed with the next steps in the workflow, such as publishing a report via the connector API.
  
@@ -61,9 +61,9 @@ To use the web version without installing anything:
 * Go to [web.postman.co](https://web.postman.co/)
 * Sign in or sign up (you can use Google login to make it easier)
 * If redirected to the onboarding page (https://web.postman.co/onboarding/user), simply re-enter https://web.postman.co/ in the browser to skip onboarding. You will then arrive at the Postman home page:
-![image](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)
+[![image](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)
 * Click "New Request" to start creating your API call. Here’s what the request editor looks like—this is where you can request an API call:
-![image](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)
+[![image](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)
 * Now you can easily copy the API request command snippet and paste it into the URL field in Postman.<br>
 > ⚠️ Important: Before sending the request, be sure to replace all placeholder values (like your-username, your-client-id, etc.) with your actual credentials and information. Do not use the snippet as-is — it's just a reference template.
 
