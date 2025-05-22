@@ -41,7 +41,7 @@ curl -X POST "https://<keycloak-url>/realms/<realm-name>/protocol/openid-connect
   -d "client_secret=<your-client-secret>" \
   -d "username=<your-username>" \
   -d "password=<your-password>"
-
+```
 
 ### 3. Partner Groups management:
 In this step, the publisher creates **Partner Groups** to organize participants into groups that define who can access or discover a report.
