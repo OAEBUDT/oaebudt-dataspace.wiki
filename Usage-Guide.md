@@ -51,8 +51,7 @@ If you're not familiar with the command line or don't want to install tools like
 To use the web version without installing anything:
 * Go to [web.postman.co](https://web.postman.co/)
 * Sign in or sign up (you can use Google login to make it easier)
-* If redirected to the onboarding page (https://web.postman.co/onboarding/user), simply re-enter https://web.postman.co/ in the browser to skip onboarding.<br>
-You will then arrive at the Postman home page:
+* If redirected to the onboarding page (https://web.postman.co/onboarding/user), simply re-enter https://web.postman.co/ in the browser to skip onboarding. You will then arrive at the Postman home page:
 ![image](https://github.com/user-attachments/assets/e86dfbea-5677-47c3-a343-32eef9d4d70f)
 Click "New Request" to start creating your API call<br>
 Here’s what the request editor looks like—this is where you can build your API call to retrieve a token:
