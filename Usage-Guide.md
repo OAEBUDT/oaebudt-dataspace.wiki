@@ -53,7 +53,7 @@ To use the web version without installing anything:
 * Sign in or sign up (you can use Google login to make it easier)
 * If redirected to the onboarding page (https://web.postman.co/onboarding/user), simply re-enter https://web.postman.co/ in the browser to skip onboarding. You will then arrive at the Postman home page:
 ![image](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)
-* Click "New Request" to start creating your API call. Here’s what the request editor looks like—this is where you can make your API call:
+* Click "New Request" to start creating your API call. Here’s what the request editor looks like—this is where you can request an API call:
 ![image](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)
 ### 3. Partner Groups management:
 In this step, the publisher creates **Partner Groups** to organize participants into groups that define who can access or discover a report.
