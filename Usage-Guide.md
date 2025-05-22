@@ -19,5 +19,5 @@ Preparing a report for the web-hosted option simply means making the report avai
 
 ### 2. Partner Groups management:
 In this step, the publisher creates **Partner Groups** to organize participants into groups that define who can access or discover a report.
-This can be done at any time—even before the report is prepared—since it's only about setting up access control. Each group includes one or more participants. Later, when publishing a report (as an asset), the publisher assigns the appropriate Partner Group to control who can discover and request access to the report.
+This can be done at any time—even before the report is prepared—since it's only about setting up access control. Each group includes one or more participants. Later, when publishing an asset that represents the report, the publisher assigns the appropriate Partner Group to control who can discover and request access to the report.
 
