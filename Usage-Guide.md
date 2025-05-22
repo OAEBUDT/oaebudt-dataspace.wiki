@@ -18,7 +18,10 @@ Preparing a report for the web-hosted option simply means making the report avai
 > Note: For the scope of the PoC, the report must be publicly accessible without requiring credentials or any authentication mechanism. However, in a real-world scenario, the link should be protected using appropriate security measures, and the necessary implementation should be added to the connector to support protected HTTP link mechanisms.
 
 ### 2. Authentication and Token Retrieval
-
+The connector APIs are secured using [Keycloak](https://www.keycloak.org/), an identity provider that supports standard authentication protocols such as OAuth 2.0.
+Each participant is assigned a dedicated (single-tenant) Keycloak instance that manages a pool of registered users. New users can be added as needed, though currently, only one default user is created in each pool.
+Keycloak handles user authentication and issues access tokens valid for one hour. These tokens are required to access the connector's secured API endpoints.
+To authenticate and retrieve a token a username, a password and a client Secret (shared across users to enforce security) are needed.
 
 ### 3. Partner Groups management:
 In this step, the publisher creates **Partner Groups** to organize participants into groups that define who can access or discover a report.
