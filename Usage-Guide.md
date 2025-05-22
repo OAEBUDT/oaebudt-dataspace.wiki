@@ -68,7 +68,7 @@ To use the web version without installing anything:
 
 [![image](https://github.com/user-attachments/assets/f4a8149d-ea4f-4ccf-8f09-6f242e02594b)](https://github.com/user-attachments/assets/f4a8149d-ea4f-4ccf-8f09-6f242e02594b)
 
-After pasting the API request code into Postman, you will notice that the UI fields change automatically, especially the Body tab, reflecting the parameters defined in the API call you pasted. Click Send to execute the request. This will contact the identity provider (Keycloak) and return your access token.<br>
+* After pasting the API request code into Postman, you will notice that the UI fields change automatically, especially the Body tab, reflecting the parameters defined in the API call you pasted. Click Send to execute the request. This will contact the identity provider (Keycloak) and return your access token.<br>
 The response should look like this:
 
 [![image](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)
