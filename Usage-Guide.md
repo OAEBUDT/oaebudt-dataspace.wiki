@@ -21,7 +21,7 @@ Preparing a report for the web-hosted option simply means making the report avai
 The connector APIs are secured using [Keycloak](https://www.keycloak.org/), an identity provider that supports standard authentication protocols such as OAuth 2.0.<br>
 Each participant is assigned a dedicated (single-tenant) Keycloak instance that manages a pool of registered users. New users can be added as needed, though currently, only one default user is created in each pool.<br>
 Keycloak handles user authentication and issues access tokens valid for one hour. These tokens are required to access the connector's secured API endpoints.<br>
-To authenticate and retrieve a token a username, a password and a client Secret (shared across users to enforce security) are needed.
+To authenticate and retrieve a token, a username, password, and a client secret (shared across users to enforce security) are required.
 
 ### 3. Partner Groups management:
 In this step, the publisher creates **Partner Groups** to organize participants into groups that define who can access or discover a report.
