@@ -23,15 +23,17 @@ Each participant is assigned a dedicated (single-tenant) Keycloak instance that 
 Keycloak handles user authentication and issues access tokens valid for one hour. These tokens are required to access the connector's secured API endpoints.<br>
 To authenticate and retrieve a token, the following credentials are required:
 
-- **Username**
-- **Password**
 - **Client Secret** (shared across users to enforce security)
+- **Username**  
+- **Password**  
 
-In addition, you need:
+In addition, you need the following information:
 
-- **Client ID**
-- **Grant Type**
+- **Client ID**  
+- **Grant Type** (always set to `password`)  
 - **Token Endpoint URL**
+
+The following example shows how to make the API call to retrieve a token using the `curl` tool in the command line:
 
 ```bash
 curl -X POST "https://<keycloak-url>/realms/<realm-name>/protocol/openid-connect/token" \
