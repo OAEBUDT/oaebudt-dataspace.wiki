@@ -47,6 +47,7 @@ curl -X POST "https://<keycloak-url>/realms/<realm-name>/protocol/openid-connect
   -d "password=<your-password>" | jq
 ```
 > This command uses jq to format the JSON response. Make sure jq is installed on your machine, or remove | jq if it's not needed.
+
 Response :
 After making the token request, you'll receive a JSON response in your terminal that includes several fields. The most important among them is the access_token. Here’s an example of what the response might look like:
 ![image](https://github.com/user-attachments/assets/3e5777bd-47e9-491a-8969-94fef3730c3e)
