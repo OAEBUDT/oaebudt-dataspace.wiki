@@ -136,3 +136,21 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 Once you add a participant (e.g., `participant-a`) to `group-1` and later add another participant to the same group, `group-1` will contain **both participants**.This behavior is similar to **adding items to a list** — each API call appends new participants to the group.<br>
 Currently, the system **does not support removing participants** from a group or **deleting an existing Partner Group**.<br>
 If you need to change the group’s participants, the recommended approach is to **create a new Partner Group** with the correct set of participants.
+
+💡 **Tip: Use Postman Web and Add Your Authentication Token to the Request**
+
+As mentioned above, you can use **Postman Web** to send API requests. Simply copy and paste the API request from the snippet provided in this documentation into Postman, as detailed earlier.
+
+However, to **authenticate your request**, you must include your **authentication token**.  
+If you do **not** include the token in Postman, your request will fail with an **authentication error**, just like it would from the command line.
+
+You can copy and paste the API request **without the token** from the snippet provided, since the token will be added separately in Postman.
+
+### 🔐 How to Add the Token in Postman
+
+1. After pasting the API request into the **URL** field.
+2. Go to the **Authorization** tab.
+3. On the left side, in the **Type** dropdown, select **Bearer Token**.
+4. On the right side, paste your token into the **Token** field.
+
+Once added, Postman will automatically include the token in the request headers.
