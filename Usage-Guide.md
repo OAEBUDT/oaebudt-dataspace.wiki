@@ -210,7 +210,9 @@ The following fields are required when creating an Asset, and they must be defin
   The HTTP method used to access the report (usually `"GET"`).
 
 - `"headers"`:  
-  Custom headers needed to access the report from the server. This may include content type, authorization headers, etc. this fiels can bve meorrty id the no cusotion harder nnee to get the report from the link provideeed
+  This is a **required field**, but its **content is optional**. Custom headers required to access the report from the server.  
+  This may include values like `Content-Type`, `Accept`, depending on how the report is hosted.  
+  If no custom headers are needed, you can still include the field with an empty object `{}`.
 
 #### 🔸 Optional Fields
 
