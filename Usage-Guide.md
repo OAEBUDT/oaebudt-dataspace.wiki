@@ -32,14 +32,14 @@ In addition, you need the following information:
 - **Realm Name**
 - **Client ID**  
 - **Grant Type** (always set to `password`)  
-- **Token Endpoint URL, including the participant’s domain name**
+- **Token Endpoint URL, including the participant’s dataspace domain name**
 
 > The Think-it Team is responsible for distributing all required credentials and associated details to each participant.
 
 The following example shows how to make the API call to retrieve a token using the `[curl](https://curl.se/)` nd `[jq](https://github.com/jqlang/jq)` tool in the command line:
 
 ```bash
-curl -X POST "https://<participant-domaine-name>/realms/<realm-name>/protocol/openid-connect/token" \
+curl -X POST "https://<your-dataspace-domain-name>/realms/<realm-name>/protocol/openid-connect/token" \
   -H "Content-Type: application/x-www-form-urlencoded" \
   -d "grant_type=password" \
   -d "client_id=<your-client-id>" \
@@ -93,13 +93,13 @@ To define participants in a group, each participant must be uniquely identified.
 Use the following API request to create a new Partner Group:
 
 ```bash
-curl --location 'https://<participant-domain-name>/api/web/participant/group' \
+curl --location 'https://<your-dataspace-domain-name>/api/web/participant/group' \
 --header 'Content-Type: application/json' \
 --data '{
   "groupName": "<group-name>",
   "participants": [
-    "did:web:participant1.domain.io",
-    "did:web:participant2.domain.io",
-    "did:web:participant3.domain.io"
+    "did:web:participant1-domain-name",
+    "did:web:participant2-domain-name",
+    "did:web:participant3-domain-name"
   ]
 }'
