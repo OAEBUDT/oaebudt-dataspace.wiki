@@ -29,16 +29,17 @@ To authenticate and retrieve a token, the following credentials are required:
 
 In addition, you need the following information:
 
+- **Realm Name**
 - **Client ID**  
 - **Grant Type** (always set to `password`)  
-- **Token Endpoint HTTPS URL**
+- **Token Endpoint URL, including the participant’s domain name**
 
 > The Think-it Team is responsible for distributing all required credentials and associated details to each participant.
 
 The following example shows how to make the API call to retrieve a token using the `[curl](https://curl.se/)` nd `[jq](https://github.com/jqlang/jq)` tool in the command line:
 
 ```bash
-curl -X POST "https://<keycloak-url>/realms/<realm-name>/protocol/openid-connect/token" \
+curl -X POST "https://<participant-domaine-name>/realms/<realm-name>/protocol/openid-connect/token" \
   -H "Content-Type: application/x-www-form-urlencoded" \
   -d "grant_type=password" \
   -d "client_id=<your-client-id>" \
@@ -73,7 +74,30 @@ To use the web version without installing anything:
 
 The response should look like this, similar to the result you would see in your terminal:
 [![image](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)
-### 3. Partner Groups management:
-In this step, the publisher creates **Partner Groups** to organize participants into groups that define who can access or discover a report.
-This can be done at any time—even before the report is prepared—since it's only about setting up access control. Each group includes one or more participants. Later, when publishing an asset that represents the report, the publisher assigns the appropriate Partner Group to control who can discover and request access to the report.
 
+### 3. Partner Groups management:
+In this step, the **Publisher** creates **Partner Groups** to organize participants into logical groups that define **who can discover and access a report**.
+
+> **Note:** This step can be performed *at any time*—even before the report is prepared—since it is solely about access control setup.
+
+Each Partner Group includes one or more participants. When a report (asset) is published, the publisher assigns the appropriate Partner Group to control **who can discover and request access** to that report.
+
+To define participants in a group, each participant must be uniquely identified. Currently The OAEBUDT Dataspace implements **Web Decentralized Identifiers (DIDs)**. These are used when creating Partner Groups.
+**DID Format:** : did:web:<participant-domain-name>
+**Example:** : did:web:publisher.oaebudt.think-it.io
+
+#### 📡 API Request: Create Partner Group
+
+Use the following API request to create a new Partner Group:
+
+```bash
+curl --location 'https://<participant-domain-name>/api/web/participant/group' \
+--header 'Content-Type: application/json' \
+--data '{
+  "groupName": "<group-name>",
+  "participants": [
+    "did:web:participant1.domain.io",
+    "did:web:participant2.domain.io",
+    "did:web:participant3.domain.io"
+  ]
+}'
