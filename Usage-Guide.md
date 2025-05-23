@@ -132,7 +132,7 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 
 ![image](https://github.com/user-attachments/assets/c4c9861f-822d-4890-8d25-ac9e5a2c6f14)
 
-> ⚠️ **Important Note:**  
+⚠️ **Important Note:**  
 Once you add a participant (e.g., `participant-a`) to `group-1` and later add another participant to the same group, `group-1` will contain **both participants**.  
 This behavior is similar to **adding items to a list** — each API call appends new participants to the group.
 
