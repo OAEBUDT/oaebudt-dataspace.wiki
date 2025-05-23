@@ -222,6 +222,35 @@ The following fields are required when creating an Asset:
   If the report is protected via an **authorization mechanism** (e.g., a bearer token), you must provide the relevant credentials.  
   For example:
 
-  ```json
+```json
   "authHeaderKey": "Authorization",
   "authCode": "Bearer abc123token"
+```
+
+Example Asset Creation Body
+```json
+{
+  "title": "Monthly Sales Report",
+  "metadata": {
+    "report_id": "TR_B1_2024_UMich",
+    "report_type": "TR_B1",
+    "publisher": "University of Michigan Press",
+    "isbn": "xxxxxx",
+    "data_source": "Fulcrum",
+    "data_accuracy_level": 3,
+    "schema_version": "Release 5.1.0",
+    "date_start": "2024-01-01",
+    "date_end": "2024-03-31"
+  },
+  "reportType": "ITEM_REPORT",
+  "accessDefinition": "allow-friend",
+  "url": "https://jsonplaceholder.typicode.com/todos",
+  "method": "GET",
+  "authHeaderKey": "Authorization",
+  "authCode": "Bearer abc123token",
+  "headers": {
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  }
+}
+```
