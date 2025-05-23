@@ -281,4 +281,48 @@ Example Asset Creation Body
 }
 ```
 
-Her an exolaoe aof api reauest made by postane that coneitn only mandlaery fildes in the body 
+Example: API Request with Mandatory Fields Only
+Below is an example of a an api request to create a report asset with only the mandatory fields in the request body. The --data section corresponds to the Body tab in Postman.
+
+```bash
+curl --location 'https://<your-participant-domain-name>/api/web/report' \
+--header 'Content-Type: application/json' \
+--data '{
+  "title": "ITEM Report Publisher XYZ 1st semester",
+  "metadata": {},
+  "reportType": "ITEM_REPORT",
+  "accessDefinition": "group-1",
+  "url": "https://report.oaebudt.think-it.io/report.json",
+  "method": "GET",
+  "headers": {}
+}' | jq
+```
+
+Recommended: Adding Metadata to Describe Your Report
+While metadata can be empty, it is strongly recommended to include detailed metadata to describe the report for better identification and processing.
+Note:
+In this example, the report URL is not protected by any authorization mechanism, so authorization fields are absent from the request.
+
+```bash
+curl --location 'https://<your-participant-domain-name>/api/web/report' \
+--header 'Content-Type: application/json' \
+--data '{
+  "title": "ITEM Report Publisher XYZ 1st semester",
+  "metadata": {
+        "report_id": "TR_B1_2024_UMich",
+        "report_type": "TR_B1",
+        "publisher": "Publisher XYZ",
+        "data_accuracy_level": 3,
+        "schema_version": "Release 5.1.0",
+        "date_start": "2025-01-01",
+        "date_end": "2025-06-01"
+  },
+  "reportType": "ITEM_REPORT",
+  "accessDefinition": "group-1",
+  "url": "https://report.oaebudt.think-it.io/report.json",
+  "method": "GET",
+  "headers": {}
+}' | jq
+```
+
+![image](https://github.com/user-attachments/assets/90ad16ec-9375-4d5b-8547-50add933ea43)
