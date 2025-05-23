@@ -157,7 +157,7 @@ Once added, Postman will automatically include the token in the request headers.
 
 ![image gif](https://github.com/user-attachments/assets/1f57602f-59f9-4d7e-81a1-cb718eb51519)
 
-> 📌 **Note on Authorization Handling**
+📌 **Note on Authorization Handling**
 
 For API requests made via Postman, the **Authorization token is not included directly in the request snippet**.
 
@@ -168,10 +168,10 @@ So, to use any of the API request snippets:
 
 If you prefer to run the API request directly from the terminal (without using Postman), you can include the token directly in the request headers. This method is also shown below in the documentation.
 
-> ✅ **Recommended:**  
+✅ **Recommended:**  
 We recommend using **Postman Web** because it simplifies API request handling and provides a **user-friendly interface**, especially for non-engineering users.
 
-Retrieve Participant Group
+* Retrieve Participant Group
 
  You can chack the pariiripant groipe create with your connector or you conetxte in other side or on your side via the apir eauest following  
 
