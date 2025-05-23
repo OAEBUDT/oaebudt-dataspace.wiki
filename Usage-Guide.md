@@ -130,9 +130,12 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 ```
 * Replace <your-access-token> with the actual token obtained during authentication.
 
-![image](https://github.com/user-attachments/assets/a4204d2e-21a7-4c3e-948a-de6b41666cb7)
+![image](https://github.com/user-attachments/assets/0202cb2d-3015-45fd-802e-df7aac3f62ae)
 
-⚠️ **Important Note:**  
-Once you add a participant (e.g., `participant-a`) to `group-1` and later add another participant to the same group, `group-1` will contain **both participants**.
+> ⚠️ **Important Note:**  
+Once you add a participant (e.g., `participant-a`) to `group-1` and later add another participant to the same group, `group-1` will contain **both participants**.  
+This behavior is similar to **adding items to a list** — each API call appends new participants to the group.
+
 Currently, the system **does not support removing participants** from a group or **deleting an existing Partner Group**.
+
 If you need to change the group’s participants, the recommended approach is to **create a new Partner Group** with the correct set of participants.
