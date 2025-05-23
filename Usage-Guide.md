@@ -181,3 +181,47 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 ```
 ![image](https://github.com/user-attachments/assets/598e8df9-d7a4-437b-adee-a74b89ab80c0)
 
+### 3. Asset Creation
+
+After creating a **Partner Group**, the next step is to create the **Asset** that represents the data usage report. This Asset will be published to the dataspace and will be discoverable and accessible by participants defined in the associated Partner Group.
+
+The following fields are required when creating an Asset:
+
+#### 🔹 Mandatory Fields
+
+- `"title"`:  
+  A descriptive title for the report.
+
+- `"metadata"`:  
+  This is a **required field**, but its **content is optional**.  
+  You may leave it empty or use it to include additional descriptive information about the report, such as identifiers, date ranges, or schema versions.  
+  This metadata is displayed when participants browse the catalog.
+
+- `"reportType"`:  
+  Specifies the type of report, e.g., `"ITEM_REPORT"`. This is used to define the report’s category (e.g., COUNTER reports).
+
+- `"accessDefinition"`:  
+  Refers to the **Partner Group** that is allowed to discover and request access to the report.
+
+- `"url"`:  
+  The publicly accessible **web link** to the hosted report (as discussed in the *preparation* section above).
+
+- `"method"`:  
+  The HTTP method used to access the report (usually `"GET"`).
+
+- `"headers"`:  
+  (Optional) Custom headers needed to access the report from the server. This may include content type, authorization headers, etc.
+
+#### 🔸 Optional Fields
+
+- **Metadata content**:  
+  While the `"metadata"` field itself is mandatory, its contents are fully customizable.  
+  You may include any attributes relevant to your report—just ensure they follow valid JSON format.
+
+- **Authorization information**:  
+  If the report is protected via an **authorization mechanism** (e.g., a bearer token), you must provide the relevant credentials.  
+  For example:
+
+  ```json
+  "authHeaderKey": "Authorization",
+  "authCode": "Bearer abc123token"
