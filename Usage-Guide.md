@@ -15,7 +15,8 @@ Alternatively, the report can be provided as a file rather than being hosted onl
 ### 1. Preparing report: 
 Preparing a report for the web-hosted option simply means making the report available online via a public web link. It does not matter how or with what tool the report is hosted—as long as it is accessible through a direct URL (e.g., [report.json](https://report.oaebudt.think-it.io/report.json)).
 
-> Note: For the scope of the PoC, the report must be publicly accessible without requiring credentials or any authentication mechanism. However, in a real-world scenario, the link should be protected using appropriate security measures, and the necessary implementation should be added to the connector to support protected HTTP link mechanisms.
+🔐 **Note:**  
+The report link can be protected using an **authorization mechanism**, such as a bearer token. In this case, the **authorization credentials** must be included during the **asset creation** process. This ensures that when a recipient requests access to the report from their side, the necessary **authorization information will be properly provided.
 
 ### 2. Authentication and Token Retrieval
 The connector APIs are secured using [Keycloak](https://www.keycloak.org/), an identity provider that supports standard authentication protocols such as OAuth 2.0.<br>
