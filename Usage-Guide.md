@@ -199,6 +199,13 @@ The following fields are required when creating an Asset, and they must be defin
 
 - `"reportType"`:  
   Specifies the type of report, e.g., `"ITEM_REPORT"`. This is used to define the report’s category (e.g., COUNTER reports).
+⚠️ **Note:**  
+  For now, and within the scope of the PoC, only the following values are supported:  
+  - `"ITEM_REPORT"`  
+  - `"TITLE_REPORT"`
+Make sure to use **exactly** one of these supported values.
+
+  Make sure to use **exactly** one of these supported values.
 
 - `"accessDefinition"`:  
   Refers to the **Partner Group** that is allowed to discover and request access to the report.
@@ -272,5 +279,6 @@ Example Asset Creation Body
     "Accept": "application/json"
   }
 }
-
 ```
+
+Her an exolaoe aof api reauest made by postane that coneitn only mandlaery fildes in the body 
