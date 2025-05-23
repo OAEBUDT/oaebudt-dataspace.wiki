@@ -185,7 +185,7 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 
 After creating a **Partner Group**, the next step is to create the **Asset** that represents the data usage report. This Asset will be published to the dataspace and will be discoverable and accessible by participants defined in the associated Partner Group.
 
-The following fields are required when creating an Asset:
+The following fields are required when creating an Asset, and they must be defined in the **body of the API request**.
 
 #### 🔹 Mandatory Fields
 
@@ -219,9 +219,9 @@ The following fields are required when creating an Asset:
   You may include any attributes relevant to your report—just ensure they follow valid JSON format.
 
 - **Authorization information**:  
-  If the report is protected via an **authorization mechanism** (e.g., a bearer token), you must provide the relevant credentials.  
-  For example:
-
+ If the report is protected using an **authorization mechanism** (such as a bearer token), you must provide the necessary credentials so the system can access the report.
+For example, you can include the following fields in your API request body:
+  
 ```json
   "authHeaderKey": "Authorization",
   "authCode": "Bearer abc123token"
