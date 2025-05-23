@@ -102,4 +102,32 @@ curl --location 'https://<your-dataspace-domain-name>/api/web/participant/group'
     "did:web:participant2-domain-name",
     "did:web:participant3-domain-name"
   ]
-}'
+}' | jq
+```
+⚠️ **Authentication Required**
+
+If you try the API request as shown above, you will encounter an **authentication error**. This is because the request does **not include any authentication mechanism** by default.
+
+![image](https://github.com/user-attachments/assets/01b0eec3-51fe-4024-ae6c-b21af5f482c4)
+
+To resolve this, you need to include a valid **access token** that was obtained during the **authentication stage** (explained below). This token must be passed in the request headers to ensure that your API call is properly authenticated.
+
+
+#### ✅ Example with Authentication Token
+
+```bash
+curl --location 'https://<your-participant-domain-name>/api/web/participant/group' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer <your-access-token>' \
+--data '{
+  "groupName": "<group-name>",
+  "participants": [
+    "did:web:participant1.domain.io",
+    "did:web:participant2.domain.io",
+    "did:web:participant3.domain.io"
+  ]
+}' | jq
+```
+> Replace <your-access-token> with the actual token obtained during authentication.
+
+![image](https://github.com/user-attachments/assets/d0eb2aab-e4b3-4a25-88fc-49e0445486d2)
