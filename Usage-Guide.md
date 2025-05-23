@@ -178,3 +178,5 @@ We recommend using **Postman Web** because it simplifies API request handling an
 ```bash
 curl --location 'https://<your-participant-domain-name>/api/web/participant/group' | jq
 ```
+![image](https://github.com/user-attachments/assets/598e8df9-d7a4-437b-adee-a74b89ab80c0)
+
