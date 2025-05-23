@@ -155,5 +155,5 @@ You can copy and paste the API request **without the token** from the snippet pr
 
 Once added, Postman will automatically include the token in the request headers.
 
-![image gif](https://github.com/user-attachments/assets/6857faae-de61-4537-9b9c-5bec3cfe7dea)
+![image gif](https://github.com/user-attachments/assets/1f57602f-59f9-4d7e-81a1-cb718eb51519)
 
