@@ -80,11 +80,11 @@ In this step, the **Publisher** creates **Partner Groups** to organize participa
 
 > **Note:** This step can be performed *at any time*—even before the report is prepared—since it is solely about access control setup.
 
-Each Partner Group includes one or more participants. When a report (asset) is published, the publisher assigns the appropriate Partner Group to control **who can discover and request access** to that report.
+Each Partner Group includes one or more participants. When an asset is published that represents the report, the publisher assigns the appropriate Partner Group to control **who can discover and request access** to that report.
 
 To define participants in a group, each participant must be uniquely identified. Currently The OAEBUDT Dataspace implements **Web Decentralized Identifiers (DIDs)**. These are used when creating Partner Groups.
 
-**DID Format:** : did:web:<participant-domain-name>
+**DID Format:** : did:web:`participant-domain-name`
 
 **Example:** : did:web:publisher.oaebudt.think-it.io
 
