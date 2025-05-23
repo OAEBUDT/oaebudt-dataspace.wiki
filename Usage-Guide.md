@@ -210,7 +210,7 @@ The following fields are required when creating an Asset, and they must be defin
   The HTTP method used to access the report (usually `"GET"`).
 
 - `"headers"`:  
-  (Optional) Custom headers needed to access the report from the server. This may include content type, authorization headers, etc.
+  Custom headers needed to access the report from the server. This may include content type, authorization headers, etc. this fiels can bve meorrty id the no cusotion harder nnee to get the report from the link provideeed
 
 #### 🔸 Optional Fields
 
@@ -230,8 +230,12 @@ For example, you can include the following fields in your API request body:
 Example Asset Creation Body
 ```json
 {
+  // 🔴 Mandatory
   "title": "Monthly Sales Report",
+
+  // 🔴 Mandatory (field itself is required; contents are optional)
   "metadata": {
+    // 🟠 Optional metadata content
     "report_id": "TR_B1_2024_UMich",
     "report_type": "TR_B1",
     "publisher": "University of Michigan Press",
@@ -242,15 +246,29 @@ Example Asset Creation Body
     "date_start": "2024-01-01",
     "date_end": "2024-03-31"
   },
+
+  // 🔴 Mandatory
   "reportType": "ITEM_REPORT",
+
+  // 🔴 Mandatory
   "accessDefinition": "allow-friend",
+
+  // 🔴 Mandatory
   "url": "https://jsonplaceholder.typicode.com/todos",
+
+  // 🔴 Mandatory
   "method": "GET",
+
+  // 🟠 Optional (only if the report is protected by authorization)
   "authHeaderKey": "Authorization",
   "authCode": "Bearer abc123token",
+
+  // 🔴 Mandatory (custom headers needed to access the hosted report)
   "headers": {
+    // 🟠 Optional headers content
     "Content-Type": "application/json",
     "Accept": "application/json"
   }
 }
+
 ```
