@@ -130,4 +130,4 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 ```
 > Replace <your-access-token> with the actual token obtained during authentication.
 
-![image](https://github.com/user-attachments/assets/d0eb2aab-e4b3-4a25-88fc-49e0445486d2)
+![image](https://github.com/user-attachments/assets/a4204d2e-21a7-4c3e-948a-de6b41666cb7)
