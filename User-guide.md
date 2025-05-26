@@ -205,7 +205,7 @@ To use any of the provided API request snippets:
 
 If you prefer running API requests from the terminal (without Postman), you must include the token directly in the request headers. This method is demonstrated elsewhere in this documentation.
 
-**Recommended:**  
+⚡ ***Recommended:***  
 Using **Postman Web** is highly recommended because it simplifies API requests and offers a user-friendly interface, especially beneficial for users without deep technical backgrounds.
 
 ---
