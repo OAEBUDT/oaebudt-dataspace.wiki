@@ -85,7 +85,7 @@ You should receive a response similar to what you'd see in the terminal:
 
 [![Token Response](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)
 
-## Report Publishing
+# Report Publishing
 
 This section explains how a participant in the **OAEBUDT dataspace** uses the APIs of their connector to publish a report. It covers the full process—from preparing the report and creating an asset that describes it, to pushing the asset into the dataspace so that it becomes discoverable by other participants through federated catalog queries.
 
@@ -98,6 +98,31 @@ This is achieved by setting up **Partner Groups**—groups of participants. When
 As a result, the asset will only be **discoverable** and the report will be only **accessible** to the participants included in the associated Partner Group. All others will be restricted from seeing or accessing the report.
 
 > 🔐 This ensures that reports are shared securely and only with authorized participants in the dataspace.
+
+### Partner Groups Management
+
+In this step, the **Publisher** creates **Partner Groups** to organize participants into logical groups that specify **who can discover and access a report**.
+
+> **Note:** This step can be performed *at any time* — even before the report is prepared — as it focuses solely on configuring access control.
+
+Each Partner Group consists of one or more participants. When a report asset is published, the publisher assigns the relevant Partner Group to define **which participants can discover and request access** to that report.
+
+To add participants to a group, each participant must be uniquely identified. The OAEBUDT Dataspace currently uses **Web Decentralized Identifiers (DIDs)** for this purpose.
+
+- **DID Format:** `did:web:<participant-domain-name>`
+- **Example:** `did:web:publisher.oaebudt.think-it.io`
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### 3. Partner Groups Management
 
