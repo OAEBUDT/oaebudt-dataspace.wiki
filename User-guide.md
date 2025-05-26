@@ -409,3 +409,61 @@ The image below shows a successful API request sent to the connector to create a
 [![View Asset Example](https://github.com/user-attachments/assets/90ad16ec-9375-4d5b-8547-50add933ea43)](https://github.com/user-attachments/assets/90ad16ec-9375-4d5b-8547-50add933ea43)
 
 ### File-Based Report
+
+#### Preparing the Report
+
+For a file-based report, you only need a usage report file in JSON format.
+
+For a **file-based report**, you only need a **usage report file in JSON format**.
+
+Make sure the report file is available **locally on your machine**, as it will be uploaded directly using an API call with `multipart/form-data`.
+
+No special hosting or web-accessible link is required for this method—just a valid local `.json` file.
+
+#### Create the asset
+
+Creating an asset from a **file-based report** is slightly different from the web-hosted version.  
+Instead of sending raw JSON in the body, this method uses `multipart/form-data` to upload the file and associated metadata.
+
+Once created, the asset is published to the dataspace and becomes discoverable by participants based on the assigned **Partner Group**.
+
+**Required Fields**
+
+| Field             | Type   | Description                                                                 |
+|------------------|--------|-----------------------------------------------------------------------------|
+| `file`            | File   | The usage report file (must be in JSON format)                              |
+| `title`           | String | Descriptive title for the report                                            |
+| `metadata`        | Object | Additional report information (can be empty, but the field is required)     |
+| `reportType`      | String | Report category – supports `"ITEM_REPORT"` or `"TITLE_REPORT"`              |
+| `accessDefinition`| String | Name of the Partner Group that can discover and access the report           |
+
+
+**Optional Fields**
+
+Like the web-hosted report, while the `"metadata"` field itself is **mandatory**, its contents are fully **customizable**.
+
+You may include any attributes relevant to your report—just ensure they follow valid JSON format.
+
+Example: API Request to Upload Report File
+
+```bash
+curl --location 'https://<your-participant-domain-name>/api/web/report/upload' \
+--form 'file=@"<PATH TO YOUR LOCAL FILE>"' \
+--form 'title="Report_IR"' \
+--form 'reportType="TITLE_REPORT"' \
+--form 'accessDefinition="allow-friends"' \
+--form 'metadata="{
+  \"report_id\": \"TR_B1_2024_UMich\",
+  \"report_type\": \"TR_B1\",
+  \"publisher\": \"University of Michigan Press\",
+  \"isbn\": \"xxxxxx\",
+  \"data_source\": \"Fulcrum\",
+  \"data_accuracy_level\": 3,
+  \"schema_version\": \"Release 5.1.0\",
+  \"date_start\": \"2024-01-01\",
+  \"date_end\": \"2024-03-31\"
+}"'
+```
+
+
+
