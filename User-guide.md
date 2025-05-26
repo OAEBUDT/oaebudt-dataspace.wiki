@@ -252,7 +252,7 @@ In this case, the publisher uploads the file directly to the dataspace using an 
 
 ### Web-Hosted Report 
 
-### 1. Preparing the Report
+#### Preparing the Report
 
 For the **web-hosted** option, preparing a report simply means making it accessible online via a **public web link**.
 
@@ -266,7 +266,7 @@ As long as the report can be accessed through the link above (or a similar one),
 > Note:
 > The report link can be protected using an authorization mechanism, such as a bearer token. In this case, the authorization credentials must be included during the asset creation process. This ensures that when a recipient requests access to the report from their side, the necessary **authorization information will be properly provided.
 
-### 2. Create the asset 
+#### Create the asset 
 
 Now that the report is already **prepared and hosted online**, the next step is to **create an Asset** that represents this report within the dataspace.
 
