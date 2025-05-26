@@ -29,7 +29,7 @@ In addition, the following configuration details are needed:
 
 > ℹ️ The Think-it Team is responsible for securely distributing all required credentials and configuration details to each participant.
 
-### Example: Token Retrieval Using `curl` and `jq`
+### Token Retrieval Using `curl` and `jq`
 
 The following example shows how to request a token using [`curl`](https://curl.se/) and [`jq`](https://github.com/jqlang/jq) from the command line:
 
@@ -45,7 +45,7 @@ curl -X POST "https://<your-dataspace-domain-name>/realms/<realm-name>/protocol/
 
 > 💡 This command uses jq to format the JSON response for easier readability. Ensure that jq is installed on your system, or remove the | jq part if it's not available.
 
-### Example Response
+### Response
 
 After making the token request, you'll receive a JSON response in your terminal. The most important field is the `access_token`, which you'll use to authenticate API requests.
 
