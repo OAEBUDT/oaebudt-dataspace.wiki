@@ -85,6 +85,21 @@ You should receive a response similar to what you'd see in the terminal:
 
 [![Token Response](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)
 
+## Report Publishing
+
+This section explains how a participant in the **OAEBUDT dataspace** uses the APIs of their connector to publish a report. It covers the full process—from preparing the report and creating an asset that describes it, to pushing the asset into the dataspace so that it becomes discoverable by other participants through federated catalog queries.
+
+The connector APIs follow the architecture and protocols defined by the [Eclipse Dataspace Components (EDC)](https://projects.eclipse.org/projects/technology.edc) framework.
+
+Before publishing any report, the data provider (publisher) must define **who is allowed to discover the asset and access the report**. 
+
+This is achieved by setting up **Partner Groups**—groups of participants. When the asset representing the report is created, it is linked to a specific Partner Group via an **Access Definition**.
+
+As a result, the asset will only be **discoverable** and the report will be only **accessible** to the participants included in the associated Partner Group. All others will be restricted from seeing or accessing the report.
+
+> 🔐 This ensures that reports are shared securely and only with authorized participants in the dataspace.
+
+Since OAEBUDT dataspace connectors are based on [Eclipse Dataspace Components](https://projects.eclipse.org/projects/technology.edc) (EDC), this guide aligns with the data exchange processes defined by the framework (EDC).
 
 * Web-hosted report:
 The publisher can host the report on their own web server and create an asset representing it. This asset includes metadata describing the report, along with a data address (i.e., the report’s web address, e.g., [report.json](https://report.oaebudt.think-it.io/report.json)) that points to the hosted file. This data address is only shared with the recipient after a successful contract negotiation—it is not exposed during the catalog discovery phase. In this approach, any file format is supported, as the recipient accesses the report directly through the provided web link. The format itself doesn't matter—as long as the report is accessible and readable via the link.
