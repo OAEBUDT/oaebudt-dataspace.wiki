@@ -6,7 +6,7 @@ The OAEBUDT dataspace enables secure sharing of ebook usage data, referred to as
 * Publishing Reports – How to publish a report and push it into the dataspace.
 * Consuming Reports – How to fetch and request access to a report and retrieve it within the dataspace.
 
-## Authentication and Token Retrieval
+# Authentication and Token Retrieval
 
 The connector APIs are secured using [Keycloak](https://www.keycloak.org/), an identity provider (IdP) that supports standard authentication protocols such as **OAuth 2.0**.
 
@@ -29,7 +29,7 @@ In addition, the following configuration details are needed:
 
 > ℹ️ The Think-it Team is responsible for securely distributing all required credentials and configuration details to each participant.
 
-### Token Retrieval Using `curl` and `jq`
+## Token Retrieval Using `curl` and `jq`
 
 The following example shows how to request a token using [`curl`](https://curl.se/) and [`jq`](https://github.com/jqlang/jq) from the command line:
 
@@ -55,7 +55,7 @@ Here’s an example of what the response might look like:
 
 Once you've received the `access_token`, it becomes your key to authenticate any API request made to the connector endpoints. You will need this token to proceed with the next steps in the workflow, such as publishing a report via the connector API.
  
-### Use Postman Web (UI-Friendly Tool)
+## Use Postman Web (UI-Friendly Tool)
 
 If you're not comfortable using the command line or prefer a graphical interface, you can use [Postman](https://www.postman.com/), a user-friendly API client.
 
@@ -99,7 +99,7 @@ As a result, the asset will only be **discoverable** and the report will be only
 
 > 🔐 This ensures that reports are shared securely and only with authorized participants in the dataspace.
 
-### Partner Groups Management
+## Partner Groups Management
 
 In this step, the **Publisher** creates **Partner Groups** to organize participants into logical groups that specify **who can discover and access a report**.
 
@@ -112,17 +112,48 @@ To add participants to a group, each participant must be uniquely identified. Th
 - **DID Format:** `did:web:<participant-domain-name>`
 - **Example:** `did:web:publisher.oaebudt.think-it.io`
 
+### Create Partner Group
 
+Use the following API request to create a new Partner Group. You must provide a group name and a list of participant DIDs.
 
+```bash
+curl --location 'https://<your-dataspace-domain-name>/api/web/participant/group' \
+--header 'Content-Type: application/json' \
+--data '{
+  "groupName": "<group-name>",
+  "participants": [
+    "did:web:participant1-domain-name",
+    "did:web:participant2-domain-name",
+    "did:web:participant3-domain-name"
+  ]
+}' | jq
+```
 
+⚠️ **Authentication Required** : If you run the API request shown above as-is, you will receive an **authentication error**. This is because the request does **not include any authentication headers** by default.
 
+[![Authentication Error](https://github.com/user-attachments/assets/01b0eec3-51fe-4024-ae6c-b21af5f482c4)](https://github.com/user-attachments/assets/01b0eec3-51fe-4024-ae6c-b21af5f482c4)
 
+To fix this, you must include a valid **access token** in the request headers. This token is obtained during the **authentication step** (explained earlier in this guide) and is required to authorize your API call.
 
+**API Request (With Authentication)**
 
+```bash
+curl --location 'https://<your-participant-domain-name>/api/web/participant/group' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer <your-access-token>' \
+--data '{
+  "groupName": "<group-name>",
+  "participants": [
+    "did:web:participant1.domain.io",
+    "did:web:participant2.domain.io",
+    "did:web:participant3.domain.io"
+  ]
+}' | jq
+```
 
+* Replace <your-access-token> with the actual token obtained during authentication.
 
-
-
+[![Authentication ok](https://github.com/user-attachments/assets/c4c9861f-822d-4890-8d25-ac9e5a2c6f14)](https://github.com/user-attachments/assets/c4c9861f-822d-4890-8d25-ac9e5a2c6f14)
 
 ### 3. Partner Groups Management
 
