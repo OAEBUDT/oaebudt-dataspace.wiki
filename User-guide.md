@@ -179,6 +179,38 @@ If you do **not** include the token, the request will fail with an **authenticat
 
 You can copy and paste the API request **without the token** from the snippet, because the token will be added separately in Postman.
 
+### How to Add the Token in Postman
+
+1. Paste the API request URL into the **URL** field in Postman.  
+2. Navigate to the **Authorization** tab.  
+3. From the **Type** dropdown on the left, select **Bearer Token**.  
+4. Paste your access token into the **Token** field on the right.  
+
+Once added, Postman will automatically include the token in the request headers for you.
+
+[![Add Token in Postman](https://github.com/user-attachments/assets/1f57602f-59f9-4d7e-81a1-cb718eb51519)](https://github.com/user-attachments/assets/1f57602f-59f9-4d7e-81a1-cb718eb51519)
+
+---
+
+### Note on Authorization Handling
+
+When using Postman, the **Authorization token is not embedded directly in the request snippet**.
+
+Instead, you should **manually add the token** via Postman’s **Authorization** tab as described above.
+
+To use any of the provided API request snippets:
+
+- Copy and paste the request into Postman.  
+- Then add the token using the **Authorization** tab following the steps above.
+
+If you prefer running API requests from the terminal (without Postman), you must include the token directly in the request headers. This method is demonstrated elsewhere in this documentation.
+
+---
+
+**Recommended:**  
+Using **Postman Web** is highly recommended because it simplifies API requests and offers a user-friendly interface, especially beneficial for users without deep technical backgrounds.
+
+
 ### 3. Partner Groups Management
 
 In this step, the **Publisher** creates **Partner Groups** to organize participants into logical groups that define **who can discover and access a report**.
