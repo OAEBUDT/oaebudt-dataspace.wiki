@@ -407,3 +407,5 @@ curl --location 'https://<your-participant-domain-name>/api/web/report' \
 The image below shows a successful API request sent to the connector to create an Asset.
 
 [![View Asset Example](https://github.com/user-attachments/assets/90ad16ec-9375-4d5b-8547-50add933ea43)](https://github.com/user-attachments/assets/90ad16ec-9375-4d5b-8547-50add933ea43)
+
+### File-Based Report
