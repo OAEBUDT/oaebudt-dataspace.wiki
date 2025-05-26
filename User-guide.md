@@ -114,7 +114,7 @@ To add participants to a group, each participant must be uniquely identified. Th
 
 ### Create Partner Group
 
-Use the following API request to create a new Partner Group. You must provide a group name and a list of participant DIDs.
+* Use the following API request to create a new Partner Group. You must provide a group name and a list of participant DIDs.
 
 ```bash
 curl --location 'https://<your-dataspace-domain-name>/api/web/participant/group' \
@@ -133,7 +133,7 @@ curl --location 'https://<your-dataspace-domain-name>/api/web/participant/group'
 
 [![Authentication Error](https://github.com/user-attachments/assets/01b0eec3-51fe-4024-ae6c-b21af5f482c4)](https://github.com/user-attachments/assets/01b0eec3-51fe-4024-ae6c-b21af5f482c4)
 
-To fix this, you must include a valid **access token** in the request headers. This token is obtained during the **authentication step** (explained earlier in this guide) and is required to authorize your API call.
+* To fix this, you must include a valid **access token** in the request headers. This token is obtained during the **authentication step** (explained earlier in this guide) and is required to authorize your API call.
 
 **API Request (With Authentication)**
 
