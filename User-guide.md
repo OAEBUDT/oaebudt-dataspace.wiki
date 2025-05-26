@@ -1,43 +1,37 @@
-This section provides a user guide on how a participant in the OAEBUDT dataspace uses the APIs of their connector to publish report. It explains the entire process—from preparing the report, creating an asset that describes it, and pushing the asset into the dataspace, to enabling other participants to fetch their federated catalogs and discover the published assets. 
+# Overview
 
-Since OAEBUDT dataspace connectors are based on [Eclipse Dataspace Components](https://projects.eclipse.org/projects/technology.edc) (EDC), this guide aligns with the data exchange processes defined by the framework (EDC).
+The OAEBUDT dataspace enables secure sharing of ebook usage data, referred to as reports, between participants. This user guide covers the three essential components for interacting with the dataspace:
 
-There are two ways to publish a report using the connectors supported by OAEBUDT for the scope of the PoC:
+* Identity Provider (IDP) Authentication – How a user can authenticate and get their authorization to interact with their connector APIs.
+* Publishing Reports – How to publish a report and push it into the dataspace.
+* Consuming Reports – How to fetch and request access to a report and retrieve it within the dataspace.
 
-* Web-hosted report:
-The publisher can host the report on their own web server and create an asset representing it. This asset includes metadata describing the report, along with a data address (i.e., the report’s web address, e.g., [report.json](https://report.oaebudt.think-it.io/report.json)) that points to the hosted file. This data address is only shared with the recipient after a successful contract negotiation—it is not exposed during the catalog discovery phase. In this approach, any file format is supported, as the recipient accesses the report directly through the provided web link. The format itself doesn't matter—as long as the report is accessible and readable via the link.
+## Authentication and Token Retrieval
 
-* File-based report:
-Alternatively, the report can be provided as a file rather than being hosted online. In this case, the publisher uploads the file directly into the dataspace through an API call. For now, only the JSON format is supported in this approach.
+The connector APIs are secured using [Keycloak](https://www.keycloak.org/), an identity provider (IdP) that supports standard authentication protocols such as **OAuth 2.0**.
 
+Each participant is assigned a dedicated, single-tenant Keycloak instance that manages a pool of registered users. By default, each pool contains one pre-configured user, but additional users can be added as needed.
 
-## Web-hosted report:
-### 1. Preparing report: 
-Preparing a report for the web-hosted option simply means making the report available online via a public web link. It does not matter how or with what tool the report is hosted—as long as it is accessible through a direct URL (e.g., [report.json](https://report.oaebudt.think-it.io/report.json)).
+Keycloak handles user authentication and issues **access tokens** that are valid for **one hour**. These tokens are required to access the connector’s secured API endpoints.
 
-🔐 **Note:**  
-The report link can be protected using an **authorization mechanism**, such as a bearer token. In this case, the **authorization credentials** must be included during the **asset creation** process. This ensures that when a recipient requests access to the report from their side, the necessary **authorization information will be properly provided.
+To authenticate and retrieve an access token, the following credentials are required:
 
-### 2. Authentication and Token Retrieval
-The connector APIs are secured using [Keycloak](https://www.keycloak.org/), an identity provider that supports standard authentication protocols such as OAuth 2.0.<br>
-Each participant is assigned a dedicated (single-tenant) Keycloak instance that manages a pool of registered users. New users can be added as needed, though currently, only one default user is created in each pool.<br>
-Keycloak handles user authentication and issues access tokens valid for `one hour`. These tokens are required to access the connector's secured API endpoints.<br>
-To authenticate and retrieve a token, the following credentials are required:
+- **Client Secret** – shared across users to enforce security  
+- **Username**
+- **Password**
 
-- **Client Secret** (shared across users to enforce security)
-- **Username**  
-- **Password**  
-
-In addition, you need the following information:
+In addition, the following configuration details are needed:
 
 - **Realm Name**
-- **Client ID**  
-- **Grant Type** (always set to `password`)  
-- **Token Endpoint URL, including the participant’s dataspace domain name**
+- **Client ID**
+- **Grant Type** – always set to `password`
+- **Token Endpoint URL** – including the participant’s dataspace domain name
 
-> The Think-it Team is responsible for distributing all required credentials and associated details to each participant.
+> ℹ️ The Think-it Team is responsible for securely distributing all required credentials and configuration details to each participant.
 
-The following example shows how to make the API call to retrieve a token using the `[curl](https://curl.se/)` nd `[jq](https://github.com/jqlang/jq)` tool in the command line:
+### Example: Token Retrieval Using `curl` and `jq`
+
+The following example shows how to request a token using [`curl`](https://curl.se/) and [`jq`](https://github.com/jqlang/jq) from the command line:
 
 ```bash
 curl -X POST "https://<your-dataspace-domain-name>/realms/<realm-name>/protocol/openid-connect/token" \
@@ -48,12 +42,17 @@ curl -X POST "https://<your-dataspace-domain-name>/realms/<realm-name>/protocol/
   -d "username=<your-username>" \
   -d "password=<your-password>" | jq
 ```
-> This command uses jq to format the JSON response. Make sure jq is installed on your machine, or remove | jq if it's not needed.
 
-Response :
-After making the token request, you'll receive a JSON response in your terminal that includes several fields. The most important among them is the access_token. Here’s an example of what the response might look like:
+> 💡 This command uses jq to format the JSON response for easier readability. Ensure that jq is installed on your system, or remove the | jq part if it's not available.
+
+### Example Response
+
+After making the token request, you'll receive a JSON response in your terminal. The most important field is the `access_token`, which you'll use to authenticate API requests.
+
+Here’s an example of what the response might look like:
 
 [![image](https://github.com/user-attachments/assets/98946cc1-a658-4b59-9df1-31c7e6ec39e3)](https://github.com/user-attachments/assets/98946cc1-a658-4b59-9df1-31c7e6ec39e3)
+
 Once you've received the `access_token`, it becomes your key to authenticate any API request made to the connector endpoints. You will need this token to proceed with the next steps in the workflow, such as publishing a report via the connector API.
  
 💡 Tip: Use Postman Web (UI friendly tool) Instead of the Command Line<br>
@@ -75,6 +74,29 @@ To use the web version without installing anything:
 
 The response should look like this, similar to the result you would see in your terminal:
 [![image](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)
+
+
+This section provides a user guide on how a participant in the OAEBUDT dataspace uses the APIs of their connector to publish report. It explains the entire process—from preparing the report, creating an asset that describes it, and pushing the asset into the dataspace, to enabling other participants to fetch their federated catalogs and discover the published assets. 
+
+Since OAEBUDT dataspace connectors are based on [Eclipse Dataspace Components](https://projects.eclipse.org/projects/technology.edc) (EDC), this guide aligns with the data exchange processes defined by the framework (EDC).
+
+There are two ways to publish a report using the connectors supported by OAEBUDT for the scope of the PoC:
+
+* Web-hosted report:
+The publisher can host the report on their own web server and create an asset representing it. This asset includes metadata describing the report, along with a data address (i.e., the report’s web address, e.g., [report.json](https://report.oaebudt.think-it.io/report.json)) that points to the hosted file. This data address is only shared with the recipient after a successful contract negotiation—it is not exposed during the catalog discovery phase. In this approach, any file format is supported, as the recipient accesses the report directly through the provided web link. The format itself doesn't matter—as long as the report is accessible and readable via the link.
+
+* File-based report:
+Alternatively, the report can be provided as a file rather than being hosted online. In this case, the publisher uploads the file directly into the dataspace through an API call. For now, only the JSON format is supported in this approach.
+
+
+## Web-hosted report:
+### 1. Preparing report: 
+Preparing a report for the web-hosted option simply means making the report available online via a public web link. It does not matter how or with what tool the report is hosted—as long as it is accessible through a direct URL (e.g., [report.json](https://report.oaebudt.think-it.io/report.json)).
+
+🔐 **Note:**  
+The report link can be protected using an **authorization mechanism**, such as a bearer token. In this case, the **authorization credentials** must be included during the **asset creation** process. This ensures that when a recipient requests access to the report from their side, the necessary **authorization information will be properly provided.
+
+
 
 ### 3. Partner Groups management:
 In this step, the **Publisher** creates **Partner Groups** to organize participants into logical groups that define **who can discover and access a report**.
