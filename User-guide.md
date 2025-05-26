@@ -433,8 +433,7 @@ Once created, the asset is published to the dataspace and becomes discoverable b
 | `title`           | String | Descriptive title for the report                                            |
 | `metadata`        | Object | Additional report information (can be empty, but the field is required)     |
 | `reportType`      | String | Report category – supports `"ITEM_REPORT"` or `"TITLE_REPORT"`              |
-| `accessDefinition`| String | Name of the Partner Group that can discover and access the report           |
-
+| `accessDefinition` | String  | Name of the Partner Group allowed to access the report. Must start with `"allow-"`, e.g. `"allow-group-1"` |
 
 **Optional Fields**
 
@@ -448,7 +447,7 @@ curl --location 'https://<your-participant-domain-name>/api/web/report/upload' \
 --form 'file=@"<path-to-your-local-file-report>"' \
 --form 'title="ITEM Report Publisher XYZ 1st semester"' \
 --form 'reportType="ITEM_REPORT"' \
---form 'accessDefinition="group-1"' \
+--form 'accessDefinition="allow-group-1"' \
 --form 'metadata="{
   \"report_id\": \"TR_B1_2024_UMich\",
   \"report_type\": \"TR_B1\",
