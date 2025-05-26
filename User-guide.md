@@ -212,12 +212,18 @@ Using **Postman Web** is highly recommended because it simplifies API requests a
 
 ### Retrieve Participant Group
 
-You can check the participant groups created either with your connector or from the other side (partner’s context) by using the following API request:
+You can check the participant groups created with your connector by using the following API request:
+
 
 ```bash
 curl --location 'https://<your-participant-domain-name>/api/web/participant/group' | jq
 ```
+
+⚠️ **Don't Forget:** Add your **access token** in the **Authorization** tab of Postman.
+
 [![Retrieve Participant Group](https://github.com/user-attachments/assets/598e8df9-d7a4-437b-adee-a74b89ab80c0)](https://github.com/user-attachments/assets/598e8df9-d7a4-437b-adee-a74b89ab80c0)
+
+
 
 ### 3. Asset Creation
 
