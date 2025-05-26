@@ -155,6 +155,18 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 
 [![Authentication ok](https://github.com/user-attachments/assets/c4c9861f-822d-4890-8d25-ac9e5a2c6f14)](https://github.com/user-attachments/assets/c4c9861f-822d-4890-8d25-ac9e5a2c6f14)
 
+⚠️ **Important Note:**  
+When you add a participant (e.g., `participant-a`) to a group (e.g., `group-1`), and then later add another participant, `group-1` will include **both participants**.
+
+This behavior is similar to **appending items to a list** — each API call adds new participants to the group without replacing the existing ones.
+
+> ❌ The system currently **does not support**:
+> - Removing participants from an existing group  
+> - Deleting a Partner Group once created
+
+✅ **Recommendation:**  
+If you need to update the list of participants, the best practice is to **create a new Partner Group** with the correct set of participants.
+
 ### 3. Partner Groups Management
 
 In this step, the **Publisher** creates **Partner Groups** to organize participants into logical groups that define **who can discover and access a report**.
