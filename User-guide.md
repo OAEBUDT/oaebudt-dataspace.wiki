@@ -129,11 +129,14 @@ curl --location 'https://<your-dataspace-domain-name>/api/web/participant/group'
 }' | jq
 ```
 
-⚠️ **Authentication Required** : If you run the API request shown above as-is, you will receive an **authentication error**. This is because the request does **not include any authentication headers** by default.
+⚠️ **Authentication Required** 
+If you execute the API request as shown above without modifications, it will result in an authentication error because it lacks the necessary authentication headers.
+
+All API requests to the connector must include a valid access token in the request headers to be authorized. This token is obtained through the authentication process described earlier in this guide.
 
 [![Authentication Error](https://github.com/user-attachments/assets/01b0eec3-51fe-4024-ae6c-b21af5f482c4)](https://github.com/user-attachments/assets/01b0eec3-51fe-4024-ae6c-b21af5f482c4)
 
-* To fix this, you must include a valid **access token** in the request headers. This token is obtained during the **authentication step** (explained earlier in this guide) and is required to authorize your API call.
+* Make sure to include the token in every API call to ensure successful authorization and access.
 
 **API Request (With Authentication)**
 
@@ -151,7 +154,7 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 }' | jq
 ```
 
-* Replace <your-access-token> with the actual token obtained during authentication.
+* Replace `<your-access-token>` with the actual token obtained during authentication.
 
 [![Authentication ok](https://github.com/user-attachments/assets/c4c9861f-822d-4890-8d25-ac9e5a2c6f14)](https://github.com/user-attachments/assets/c4c9861f-822d-4890-8d25-ac9e5a2c6f14)
 
