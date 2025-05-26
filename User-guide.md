@@ -179,7 +179,7 @@ If you do **not** include the token, the request will fail with an **authenticat
 
 You can copy and paste the API request **without the token** from the snippet, because the token will be added separately in Postman.
 
-### How to Add the Token in Postman
+**How to Add the Token in Postman**
 
 1. Paste the API request URL into the **URL** field in Postman.  
 2. Navigate to the **Authorization** tab.  
