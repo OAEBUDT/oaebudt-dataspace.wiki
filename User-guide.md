@@ -190,7 +190,9 @@ Once added, Postman will automatically include the token in the request headers 
 
 [![Add Token in Postman](https://github.com/user-attachments/assets/1f57602f-59f9-4d7e-81a1-cb718eb51519)](https://github.com/user-attachments/assets/1f57602f-59f9-4d7e-81a1-cb718eb51519)
 
-### Note on Authorization Handling
+---
+
+**Note on Authorization Handling**
 
 When using Postman, the **Authorization token is not embedded directly in the request snippet**.
 
@@ -203,11 +205,10 @@ To use any of the provided API request snippets:
 
 If you prefer running API requests from the terminal (without Postman), you must include the token directly in the request headers. This method is demonstrated elsewhere in this documentation.
 
----
-
 **Recommended:**  
 Using **Postman Web** is highly recommended because it simplifies API requests and offers a user-friendly interface, especially beneficial for users without deep technical backgrounds.
 
+---
 
 ### 3. Partner Groups Management
 
