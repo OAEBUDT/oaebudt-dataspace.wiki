@@ -229,7 +229,7 @@ After creating a **Partner Group**, the next step is to create the **Asset** tha
 
 There are two ways to publish a report using the connectors supported by **OAEBUDT** for the scope of the PoC: 
 
-* Web-Hosted Report : 
+**Web-Hosted Report : **
 
 In this method, the publisher hosts the report on their own web server and creates an asset that points to it. The asset includes:
 
@@ -245,7 +245,7 @@ The format doesn’t matter — as long as the report is accessible and readable
 
 File-based report: Alternatively, the report can be provided as a file rather than being hosted online. In this case, the publisher uploads the file directly into the dataspace through an API call. For now, only the JSON format is supported in this approach.
 
-* File-Based Report :
+**File-Based Report :**
 
 Alternatively, the report can be provided as a file rather than being hosted online.  
 In this case, the publisher uploads the file directly to the dataspace using an API call.
