@@ -45,7 +45,7 @@ curl -X POST "https://<your-dataspace-domain-name>/realms/<realm-name>/protocol/
 
 > 💡 This command uses jq to format the JSON response for easier readability. Ensure that jq is installed on your system, or remove the | jq part if it's not available.
 
-### Response ###
+**Response**
 
 After making the token request, you'll receive a JSON response in your terminal. The most important field is the `access_token`, which you'll use to authenticate API requests.
 
