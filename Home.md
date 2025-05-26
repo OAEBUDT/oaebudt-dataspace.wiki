@@ -1,4 +1,4 @@
-<p style="font-size: 36px; font-weight: bold;">OAEBUDT Dataspace</p>
+**OAEBUDT Dataspace**
 
 OAEBUDT Dataspace is an open-source proof-of-concept (PoC) project focused on building a modular, secure, and cloud-native dataspace infrastructure that supports the trusted exchange of open access (OA) book usage data.
 
