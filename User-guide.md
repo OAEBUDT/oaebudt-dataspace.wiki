@@ -412,18 +412,16 @@ The image below shows a successful API request sent to the connector to create a
 
 #### Preparing the Report
 
-For a file-based report, you only need a usage report file in JSON format.
+To use the **file-based report** method, you only need a **usage report file in JSON format**.
 
-For a **file-based report**, you only need a **usage report file in JSON format**.
-
-Make sure the report file is available **locally on your machine**, as it will be uploaded directly using an API call with `multipart/form-data`.
-
-No special hosting or web-accessible link is required for this method—just a valid local `.json` file.
+- Ensure the report file is **saved locally** on your machine.
+- No need to host the file online.
+- Only **`.json` files** are currently supported.
 
 #### Create the asset
 
 Creating an asset from a **file-based report** is slightly different from the web-hosted version.  
-Instead of sending raw JSON in the body, this method uses `multipart/form-data` to upload the file and associated metadata.
+Instead of sending raw JSON in the body, this method uses `multipart/form-data` to upload the file and associated metadata and other information** that describes the report (such as its **title**, **report type**, and **partner group**).
 
 Once created, the asset is published to the dataspace and becomes discoverable by participants based on the assigned **Partner Group**.
 
@@ -440,30 +438,38 @@ Once created, the asset is published to the dataspace and becomes discoverable b
 
 **Optional Fields**
 
-Like the web-hosted report, while the `"metadata"` field itself is **mandatory**, its contents are fully **customizable**.
-
-You may include any attributes relevant to your report—just ensure they follow valid JSON format.
+- While the `metadata` field is **required**, its contents are **fully customizable**.
+- You may include any attributes relevant to your report—just ensure they follow valid JSON syntax.
 
 Example: API Request to Upload Report File
 
 ```bash
 curl --location 'https://<your-participant-domain-name>/api/web/report/upload' \
---form 'file=@"<PATH TO YOUR LOCAL FILE>"' \
---form 'title="Report_IR"' \
---form 'reportType="TITLE_REPORT"' \
---form 'accessDefinition="allow-friends"' \
+--form 'file=@"<path-to-your-local-file-report>"' \
+--form 'title="ITEM Report Publisher XYZ 1st semester"' \
+--form 'reportType="ITEM_REPORT"' \
+--form 'accessDefinition="group-1"' \
 --form 'metadata="{
   \"report_id\": \"TR_B1_2024_UMich\",
   \"report_type\": \"TR_B1\",
-  \"publisher\": \"University of Michigan Press\",
+  \"publisher\": \"Publisher XYZ\",
   \"isbn\": \"xxxxxx\",
-  \"data_source\": \"Fulcrum\",
   \"data_accuracy_level\": 3,
   \"schema_version\": \"Release 5.1.0\",
-  \"date_start\": \"2024-01-01\",
-  \"date_end\": \"2024-03-31\"
+  \"date_start\": \"2025-01-01\",
+  \"date_end\": \"2025-06-01\"
 }"'
 ```
+**Note:**  
+The file provider in the API request uses the syntax `file=@"<path-to-your-local-file-report>"`.  
+The <absolute-path-to-your-local-json-file> should be the full path to the JSON report file on your machine, for example:
+* On macOS/Linux: /Users/user-1/Desktop/report.json
+* On Windows: C:\Users\user-1\Desktop\report.json
 
+Make sure the path points directly to the local JSON report file you want to upload.
+
+If you paste the API request into **Postman**, it becomes much easier to update the file, edit the metadata, and modify other fields. Postman provides a **user-friendly UI** that allows you to conveniently change and send the asset request.
+
+**Therefore, we strongly recommend using Postman**, especially for managing and testing asset creation, as it simplifies the entire process.
 
 
