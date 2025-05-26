@@ -99,6 +99,39 @@ As a result, the asset will only be **discoverable** and the report will be only
 
 > 🔐 This ensures that reports are shared securely and only with authorized participants in the dataspace.
 
+### 3. Partner Groups Management
+
+In this step, the **Publisher** creates **Partner Groups** to organize participants into logical groups that define **who can discover and access a report**.
+
+> **Note:** This step can be performed *at any time* — even before the report is prepared — since it is solely about setting up access control.
+
+Each Partner Group includes one or more participants. When an asset representing a report is published, the publisher assigns the appropriate Partner Group to control **who can discover and request access** to that report.
+
+To define participants in a group, each participant must be uniquely identified. Currently, the OAEBUDT Dataspace implements **Web Decentralized Identifiers (DIDs)**. These are used when creating Partner Groups.
+
+**DID Format:** `did:web:<participant-domain-name>`
+
+**Example:** `did:web:publisher.oaebudt.think-it.io`
+
+---
+
+#### 📡 API Request: Create Partner Group
+
+Use the following API request to create a new Partner Group:
+
+```bash
+curl --location 'https://<your-dataspace-domain-name>/api/web/participant/group' \
+--header 'Content-Type: application/json' \
+--data '{
+  "groupName": "<group-name>",
+  "participants": [
+    "did:web:participant1-domain-name",
+    "did:web:participant2-domain-name",
+    "did:web:participant3-domain-name"
+  ]
+}' | jq
+
+
 Since OAEBUDT dataspace connectors are based on [Eclipse Dataspace Components](https://projects.eclipse.org/projects/technology.edc) (EDC), this guide aligns with the data exchange processes defined by the framework (EDC).
 
 * Web-hosted report:
