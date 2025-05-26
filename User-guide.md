@@ -252,21 +252,20 @@ In this case, the publisher uploads the file directly to the dataspace using an 
 
 ### Web-Hosted Report 
 
-#### Preparing the Report
+#### Preparing the Report:
 
 For the **web-hosted** option, preparing a report simply means making it accessible online via a **public web link**.
 
 It does **not** matter what tool, platform, or server is used to host the report — as long as it is reachable through a **direct URL**.
 
-📄 **Example:**  
-[`report.json`](https://report.oaebudt.think-it.io/report.json)
+📄 **Example:** [`report.json`](https://report.oaebudt.think-it.io/report.json)
 
 As long as the report can be accessed through the link above (or a similar one), it is considered "prepared" for publication.
 
 > Note:
 > The report link can be protected using an authorization mechanism, such as a bearer token. In this case, the authorization credentials must be included during the asset creation process. This ensures that when a recipient requests access to the report from their side, the necessary **authorization information will be properly provided.
 
-#### Create the asset 
+#### Create the asset:
 
 Now that the report is already **prepared and hosted online**, the next step is to **create an Asset** that represents this report within the dataspace.
 
@@ -311,7 +310,7 @@ Creating the asset allows the dataspace to understand:
 }
 ```
 
-**Example: Asset Creation Request Body**
+**Example: Asset Creation API Request Body**
 
 ```json
 {
@@ -357,7 +356,7 @@ Creating the asset allows the dataspace to understand:
 }
 ```
 
-Use this JSON structure in your API request body when creating an asset that points to a web-hosted report. Adjust the values based on your actual data and hosting configuration.
+> Use this JSON structure in your API request body when creating an asset that points to a web-hosted report. Adjust the values based on your actual data and hosting configuration.
 
 Example: API Request with Mandatory Fields Only : 
 
@@ -378,10 +377,8 @@ curl --location 'https://<your-participant-domain-name>/api/web/report' \
 }' | jq
 ```
 
-Recommended: Add Metadata for Better Identification
-
-While the metadata field can technically be empty, it’s strongly recommended to include meaningful values.
-This enhances discoverability, processing, and understanding of the report.
+Recommended (Add Metadata for Better Identification):
+While the metadata field can technically be empty, it’s strongly recommended to include meaningful values. This enhances discoverability, processing, and understanding of the report.
 
 > Note:
 > In this example, the report URL is not protected by any authorization mechanism, so authorization fields are absent from the request.
