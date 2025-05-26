@@ -167,6 +167,15 @@ This behavior is similar to **appending items to a list** — each API call adds
 **Recommendation:**  
 If you need to update the list of participants, the best practice is to **create a new Partner Group** with the correct set of participants.
 
+### Use Postman Web and Add Your Authentication Token to the Request
+
+As mentioned earlier, you can use **Postman Web** to send API requests. Simply copy and paste the API request snippet from this documentation into Postman.
+
+To successfully authenticate your request, you **must include your authentication token**.  
+If you do **not** include the token, the request will fail with an **authentication error**, just like on the command line.
+
+You can copy and paste the API request **without the token** from the snippet, because the token will be added separately in Postman.
+
 ### 3. Partner Groups Management
 
 In this step, the **Publisher** creates **Partner Groups** to organize participants into logical groups that define **who can discover and access a report**.
@@ -300,19 +309,21 @@ Once added, Postman will automatically include the token in the request headers.
 
 ![image gif](https://github.com/user-attachments/assets/1f57602f-59f9-4d7e-81a1-cb718eb51519)
 
-📌 **Note on Authorization Handling**
+**Note on Authorization Handling**
 
-For API requests made via Postman, the **Authorization token is not included directly in the request snippet**.
+For API requests made via Postman, the Authorization token is not included directly in the request snippet.
 
-Instead, as described in the section below, you should **manually add the token** using Postman's **Authorization** tab.  
-So, to use any of the API request snippets:
-- Simply copy and paste the request into Postman.
-- Then, follow the instructions below to add the token in the **Authorization** tab.
+Instead, as described in the section below, you should manually add the token using Postman's Authorization tab.
+To use any of the API request snippets:
 
-If you prefer to run the API request directly from the terminal (without using Postman), you can include the token directly in the request headers. This method is also shown below in the documentation.
+Copy and paste the request into Postman.
 
-✅ **Recommended:**  
-We recommend using **Postman Web** because it simplifies API request handling and provides a **user-friendly interface**, especially for non-engineering users.
+Then follow the instructions below to add the token in the Authorization tab.
+
+If you prefer to run the API request directly from the terminal (without Postman), you can include the token directly in the request headers. This method is also demonstrated later in this documentation.
+
+**Recommended:**
+We recommend using Postman Web because it simplifies API request handling and offers a user-friendly interface, especially for non-engineering users.
 
 * Retrieve Participant Group
 
