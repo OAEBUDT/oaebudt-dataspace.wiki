@@ -55,32 +55,40 @@ Here’s an example of what the response might look like:
 
 Once you've received the `access_token`, it becomes your key to authenticate any API request made to the connector endpoints. You will need this token to proceed with the next steps in the workflow, such as publishing a report via the connector API.
  
-### Use Postman Web (UI friendly tool) Instead of the Command Line
-If you're not familiar with the command line or don't want to install tools like curl, you can use [Postman](https://www.postman.com/), a user-friendly API client.<br>
+### Use Postman Web (UI friendly tool)
+
+If you're not familiar with the command line or don't want to install tools like curl, you can use [Postman](https://www.postman.com/), a user-friendly API client.
+
+### Use Postman Web (UI-Friendly Tool)
+
+If you're not comfortable using the command line or prefer a graphical interface, you can use [Postman](https://www.postman.com/), a user-friendly API client.
+
 To use the web version without installing anything:
-* Go to [web.postman.co](https://web.postman.co/)
-* Sign in or sign up (you can use Google login to make it easier)
-* If redirected to the onboarding page (https://web.postman.co/onboarding/user), simply re-enter https://web.postman.co/ in the browser to skip onboarding. You will then arrive at the Postman home page:
-[![image](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)
-* Click "New Request" to start creating your API call. Here’s what the request editor looks like—this is where you can request an API call:
-[![image](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)
-* Now you can easily copy the API request command snippet and paste it into the URL field in Postman.<br>
-> ⚠️ Important: Before sending the request, be sure to replace all placeholder values (like your-username, your-client-id, etc.) with your actual credentials and information. Do not use the snippet as-is — it's just a reference template.
 
-[![image](https://github.com/user-attachments/assets/f4a8149d-ea4f-4ccf-8f09-6f242e02594b)](https://github.com/user-attachments/assets/f4a8149d-ea4f-4ccf-8f09-6f242e02594b)
+1. Visit [web.postman.co](https://web.postman.co/)
+2. Sign in or sign up (Google login is supported for convenience)
+3. If redirected to the onboarding page (`https://web.postman.co/onboarding/user`), simply navigate back to [https://web.postman.co/](https://web.postman.co/) to skip onboarding and access the Postman home page.
 
-* After pasting the API request code into Postman, you will notice that the UI fields update automatically—especially the **Body** tab—which reflects the parameters defined in the API call you pasted.  
-* Click **Send** to execute the request. This will contact the identity provider (Keycloak) and return your access token.  
+    [![Postman Home](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)
 
-The response should look like this, similar to the result you would see in your terminal:
-[![image](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)
+4. Click **"New Request"** to start creating your API call. This opens the request editor:
 
+    [![Request Editor](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)
 
-This section provides a user guide on how a participant in the OAEBUDT dataspace uses the APIs of their connector to publish report. It explains the entire process—from preparing the report, creating an asset that describes it, and pushing the asset into the dataspace, to enabling other participants to fetch their federated catalogs and discover the published assets. 
+5. Paste your API request into the request editor's URL and body sections.
 
-Since OAEBUDT dataspace connectors are based on [Eclipse Dataspace Components](https://projects.eclipse.org/projects/technology.edc) (EDC), this guide aligns with the data exchange processes defined by the framework (EDC).
+> ⚠️ **Important:** Make sure to **replace all placeholders** (`<your-username>`, `<your-client-id>`, etc.) with your actual credentials and information. Do not use the example snippet as-is—it's just a reference.
 
-There are two ways to publish a report using the connectors supported by OAEBUDT for the scope of the PoC:
+[![Parameter Replacement](https://github.com/user-attachments/assets/f4a8149d-ea4f-4ccf-8f09-6f242e02594b)](https://github.com/user-attachments/assets/f4a8149d-ea4f-4ccf-8f09-6f242e02594b)
+
+6. After pasting the request, Postman will auto-fill relevant fields, especially under the **Body** tab, based on the parameters in the API snippet.
+
+7. Click **Send** to execute the request. Postman will contact the Keycloak identity provider and return your access token.
+
+You should receive a response similar to what you'd see in the terminal:
+
+[![Token Response](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)
+
 
 * Web-hosted report:
 The publisher can host the report on their own web server and create an asset representing it. This asset includes metadata describing the report, along with a data address (i.e., the report’s web address, e.g., [report.json](https://report.oaebudt.think-it.io/report.json)) that points to the hosted file. This data address is only shared with the recipient after a successful contract negotiation—it is not exposed during the catalog discovery phase. In this approach, any file format is supported, as the recipient accesses the report directly through the provided web link. The format itself doesn't matter—as long as the report is accessible and readable via the link.
