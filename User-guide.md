@@ -283,7 +283,7 @@ Creating the asset allows the dataspace to understand:
 | `title`          | String  | Descriptive title for the report                                            |
 | `metadata`       | Object  | Additional report information (can be empty, but the field is required)     |
 | `reportType`     | String  | Report category – currently supports `"ITEM_REPORT"` or `"TITLE_REPORT"`    |
-| `accessDefinition` | String | Partner Group name that can discover and access the report                  |
+| `accessDefinition` | String  | Name of the Partner Group allowed to access the report. Must start with `"allow-"`, e.g. `"allow-group-1"` |
 | `url`            | String  | Public web link to the hosted report                                        |
 | `method`         | String  | HTTP method to access the report (usually `"GET"`)                          |
 | `headers`        | Object  | Custom headers for accessing the report (can be empty, but the field is required) |
@@ -335,7 +335,7 @@ Creating the asset allows the dataspace to understand:
   "reportType": "ITEM_REPORT",
 
   // 🔴 Mandatory
-  "accessDefinition": "allow-friend",
+  "accessDefinition": "allow-group-1",
 
   // 🔴 Mandatory
   "url": "https://jsonplaceholder.typicode.com/todos",
@@ -370,7 +370,7 @@ curl --location 'https://<your-participant-domain-name>/api/web/report' \
   "title": "ITEM Report Publisher XYZ 1st semester",
   "metadata": {},
   "reportType": "ITEM_REPORT",
-  "accessDefinition": "group-1",
+  "accessDefinition": "allow-group-1",
   "url": "https://report.oaebudt.think-it.io/report.json",
   "method": "GET",
   "headers": {}
