@@ -395,7 +395,7 @@ curl --location 'https://<your-participant-domain-name>/api/web/report' \
         "date_end": "2025-06-01"
   },
   "reportType": "ITEM_REPORT",
-  "accessDefinition": "group-1",
+  "accessDefinition": "allow-group-1",
   "url": "https://report.oaebudt.think-it.io/report.json",
   "method": "GET",
   "headers": {}
