@@ -248,58 +248,71 @@ The format doesn’t matter — as long as the report is accessible and readable
 Alternatively, the report can be provided as a file rather than being hosted online.  
 In this case, the publisher uploads the file directly to the dataspace using an API call.
 
-**Note:** For now, **only the JSON format** is supported for this approach.
+> Note: For now, **only the JSON format** is supported for this approach.
 
-#### 🔹 Mandatory Fields
+### Web-Hosted Report 
 
-- `"title"`:  
-  A descriptive title for the report.
+### 1. Preparing the Report
 
-- `"metadata"`:  
-  This is a **required field**, but its **content is optional**.  
-  You may leave it empty or use it to include additional descriptive information about the report, such as identifiers, date ranges, or schema versions.  
-  This metadata is displayed when participants browse the catalog.
+For the **web-hosted** option, preparing a report simply means making it accessible online via a **public web link**.
 
-- `"reportType"`:  
-  Specifies the type of report, e.g., `"ITEM_REPORT"`. This is used to define the report’s category (e.g., COUNTER reports).
-⚠️ **Note:**  
-  For now, and within the scope of the PoC, only the following values are supported:  
-  - `"ITEM_REPORT"`  
-  - `"TITLE_REPORT"`
-Make sure to use **exactly** one of these supported values.
+It does **not** matter what tool, platform, or server is used to host the report — as long as it is reachable through a **direct URL**.
 
-  Make sure to use **exactly** one of these supported values.
+📄 **Example:**  
+[`report.json`](https://report.oaebudt.think-it.io/report.json)
 
-- `"accessDefinition"`:  
-  Refers to the **Partner Group** that is allowed to discover and request access to the report.
+As long as the report can be accessed through the link above (or a similar one), it is considered "prepared" for publication.
 
-- `"url"`:  
-  The publicly accessible **web link** to the hosted report (as discussed in the *preparation* section above).
+> Note:
+> The report link can be protected using an authorization mechanism, such as a bearer token. In this case, the authorization credentials must be included during the asset creation process. This ensures that when a recipient requests access to the report from their side, the necessary **authorization information will be properly provided.
 
-- `"method"`:  
-  The HTTP method used to access the report (usually `"GET"`).
+### 2. Create the asset 
 
-- `"headers"`:  
-  This is a **required field**, but its **content is optional**. Custom headers required to access the report from the server.  
-  This may include values like `Content-Type`, `Accept`, depending on how the report is hosted.  
-  If no custom headers are needed, you can still include the field with an empty object `{}`.
+Now that the report is already **prepared and hosted online**, the next step is to **create an Asset** that represents this report within the dataspace.
 
-#### 🔸 Optional Fields
+This Asset will include metadata and a reference (i.e., the **web link**) to the hosted report. Once created, it will be **published to the dataspace** and become **discoverable** by participants based on the assigned Partner Group.
+
+Creating the asset allows the dataspace to understand:
+- What the report is about (via metadata),
+- Where the report can be accessed (data address),
+- Who is allowed to discover and request it (via the associated Partner Group).
+
+**Required Fields**
+
+| Field            | Type    | Description                                                                 |
+|------------------|---------|-----------------------------------------------------------------------------|
+| `title`          | String  | Descriptive title for the report                                            |
+| `metadata`       | Object  | Additional report information (can be empty, but the field is required)     |
+| `reportType`     | String  | Report category – currently supports `"ITEM_REPORT"` or `"TITLE_REPORT"`    |
+| `accessDefinition` | String | Partner Group name that can discover and access the report                  |
+| `url`            | String  | Public web link to the hosted report                                        |
+| `method`         | String  | HTTP method to access the report (usually `"GET"`)                          |
+| `headers`        | Object  | Custom headers for accessing the report (can be empty, but the field is required) |
+
+**Optional Fields**
+
+| Field            | Type    | Description                                                                 |
+|------------------|---------|-----------------------------------------------------------------------------|
+| `authHeaderKey`  | String  | Authorization header name (e.g., `"Authorization"`)                         |
+| `authCode`       | String  | Authorization value (e.g., `"Bearer abc123token"`)                          |
 
 - **Metadata content**:  
   While the `"metadata"` field itself is mandatory, its contents are fully customizable.  
   You may include any attributes relevant to your report—just ensure they follow valid JSON format.
 
 - **Authorization information**:  
- If the report is protected using an **authorization mechanism** (such as a bearer token), you must provide the necessary credentials so the system can access the report.
-For example, you can include the following fields in your API request body:
-  
+  If the report is protected using an **authorization mechanism** (such as a bearer token), you must provide the necessary credentials so the system can access the report.  
+  For example, you can include the following fields in your API request body:
+
 ```json
+{
   "authHeaderKey": "Authorization",
   "authCode": "Bearer abc123token"
+}
 ```
 
-Example Asset Creation Body
+**Example: Asset Creation Request Body**
+
 ```json
 {
   // 🔴 Mandatory
@@ -344,8 +357,12 @@ Example Asset Creation Body
 }
 ```
 
-Example: API Request with Mandatory Fields Only
-Below is an example of a an api request to create a report asset with only the mandatory fields in the request body. The --data section corresponds to the Body tab in Postman.
+Use this JSON structure in your API request body when creating an asset that points to a web-hosted report. Adjust the values based on your actual data and hosting configuration.
+
+Example: API Request with Mandatory Fields Only : 
+
+Below is an example of an API request to create a report asset using only the **mandatory fields**.  
+The `--data` section corresponds to the **Body** tab in Postman.
 
 ```bash
 curl --location 'https://<your-participant-domain-name>/api/web/report' \
@@ -361,10 +378,13 @@ curl --location 'https://<your-participant-domain-name>/api/web/report' \
 }' | jq
 ```
 
-Recommended: Adding Metadata to Describe Your Report
-While metadata can be empty, it is strongly recommended to include detailed metadata to describe the report for better identification and processing.
-Note:
-In this example, the report URL is not protected by any authorization mechanism, so authorization fields are absent from the request.
+Recommended: Add Metadata for Better Identification
+
+While the metadata field can technically be empty, it’s strongly recommended to include meaningful values.
+This enhances discoverability, processing, and understanding of the report.
+
+> Note:
+> In this example, the report URL is not protected by any authorization mechanism, so authorization fields are absent from the request.
 
 ```bash
 curl --location 'https://<your-participant-domain-name>/api/web/report' \
@@ -388,4 +408,4 @@ curl --location 'https://<your-participant-domain-name>/api/web/report' \
 }' | jq
 ```
 
-![image](https://github.com/user-attachments/assets/90ad16ec-9375-4d5b-8547-50add933ea43)
+[![View Asset Example](https://github.com/user-attachments/assets/90ad16ec-9375-4d5b-8547-50add933ea43)](https://github.com/user-attachments/assets/90ad16ec-9375-4d5b-8547-50add933ea43)
