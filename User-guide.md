@@ -380,9 +380,6 @@ curl --location 'https://<your-participant-domain-name>/api/web/report' \
 Recommended (Add Metadata for Better Identification):
 While the metadata field can technically be empty, it’s strongly recommended to include meaningful values. This enhances discoverability, processing, and understanding of the report.
 
-> Note:
-> In this example, the report URL is not protected by any authorization mechanism, so authorization fields are absent from the request.
-
 ```bash
 curl --location 'https://<your-participant-domain-name>/api/web/report' \
 --header 'Content-Type: application/json' \
@@ -404,5 +401,9 @@ curl --location 'https://<your-participant-domain-name>/api/web/report' \
   "headers": {}
 }' | jq
 ```
+> Note:
+> In this example, the report URL is not protected by any authorization mechanism, so authorization fields are absent from the request.
+
+The image below shows a successful API request sent to the connector to create an Asset.
 
 [![View Asset Example](https://github.com/user-attachments/assets/90ad16ec-9375-4d5b-8547-50add933ea43)](https://github.com/user-attachments/assets/90ad16ec-9375-4d5b-8547-50add933ea43)
