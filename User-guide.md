@@ -160,11 +160,11 @@ When you add a participant (e.g., `participant-a`) to a group (e.g., `group-1`),
 
 This behavior is similar to **appending items to a list** — each API call adds new participants to the group without replacing the existing ones.
 
-> ❌ The system currently **does not support**:
+> The system currently **does not support**:
 > - Removing participants from an existing group  
 > - Deleting a Partner Group once created
 
-✅ **Recommendation:**  
+**Recommendation:**  
 If you need to update the list of participants, the best practice is to **create a new Partner Group** with the correct set of participants.
 
 ### 3. Partner Groups Management
