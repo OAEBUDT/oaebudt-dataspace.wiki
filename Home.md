@@ -1,5 +1,3 @@
-**OAEBUDT Dataspace**
-
 OAEBUDT Dataspace is an open-source proof-of-concept (PoC) project focused on building a modular, secure, and cloud-native dataspace infrastructure that supports the trusted exchange of open access (OA) book usage data.
 
 This repository includes all essential components such as the EDC connector and its extensions, infrastructure code, and deployment packages — enabling seamless setup, deployment, and operation of the dataspace environment.
