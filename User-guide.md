@@ -190,8 +190,6 @@ Once added, Postman will automatically include the token in the request headers 
 
 [![Add Token in Postman](https://github.com/user-attachments/assets/1f57602f-59f9-4d7e-81a1-cb718eb51519)](https://github.com/user-attachments/assets/1f57602f-59f9-4d7e-81a1-cb718eb51519)
 
----
-
 ### Note on Authorization Handling
 
 When using Postman, the **Authorization token is not embedded directly in the request snippet**.
