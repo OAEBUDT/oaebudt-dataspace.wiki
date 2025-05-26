@@ -55,10 +55,6 @@ Here’s an example of what the response might look like:
 
 Once you've received the `access_token`, it becomes your key to authenticate any API request made to the connector endpoints. You will need this token to proceed with the next steps in the workflow, such as publishing a report via the connector API.
  
-### Use Postman Web (UI friendly tool)
-
-If you're not familiar with the command line or don't want to install tools like curl, you can use [Postman](https://www.postman.com/), a user-friendly API client.
-
 ### Use Postman Web (UI-Friendly Tool)
 
 If you're not comfortable using the command line or prefer a graphical interface, you can use [Postman](https://www.postman.com/), a user-friendly API client.
