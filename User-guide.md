@@ -612,11 +612,11 @@ When discovering an asset via the federated catalog, there are **two important p
 
 **2. `dspace:participantId`**
 
+* This field identifies the publisher of the asset using a decentralized identifier (DID).
+
 ```json
 "dspace:participantId": "did:web:publisher.oaebudt.think-it.io"
 ```
-
-* This field identifies the publisher of the asset using a decentralized identifier (DID), ensuring traceability and authenticity.
 
 ## Contract negotiation and agrrement
 
