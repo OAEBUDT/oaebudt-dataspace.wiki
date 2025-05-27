@@ -519,8 +519,16 @@ If you paste the API request into **Postman**, it becomes much easier to update 
 
 [![Create an Asset](https://github.com/user-attachments/assets/352ea438-236b-4ec8-a8e4-93e24e985d28)](https://github.com/user-attachments/assets/352ea438-236b-4ec8-a8e4-93e24e985d28)
 
+# Report Consumption
+
 Once the **asset has been created and published** into the dataspace, it becomes **discoverable** and **accessible** to recipients who belong to the **Partner Group** defined in the `accessDefinition` field during asset creation.
 
 This asset represents the **usage data report**, and access to it follows the standardized **data sharing principles** defined by the **Eclipse Dataspace Components (EDC)** framework.
 
-# Report Consumption
+The process of **report consumption** begins with discovering what is shared within the dataspace—this is done by **fetching the federated catalog**.
+
+After discovering the dataspace, if a recipient decides they want access to a specific report (asset)—based on the metadata displayed within the catalog—they initiate a **contract negotiation**. 
+
+If the negotiation is successful, the process advances to the **data transfer** stage. During this step, the recipient’s connector is responsible for retrieving the report directly from the data publisher’s source system.
+
+The following sections will detail each step—**catalog discovery**, **contract negotiation**, and **data transfer**—with example API requests and UI screenshots for clarity.
