@@ -518,3 +518,5 @@ If you paste the API request into **Postman**, it becomes much easier to update 
 **Therefore, we strongly recommend using Postman**, especially for managing and testing asset creation, as it simplifies the entire process.
 
 [![Create an Asset](https://github.com/user-attachments/assets/352ea438-236b-4ec8-a8e4-93e24e985d28)](https://github.com/user-attachments/assets/352ea438-236b-4ec8-a8e4-93e24e985d28)
+![Screen Recording 2025-05-27 at 11 59 40 AM (1)](https://github.com/user-attachments/assets/49898ccc-6c9c-426f-81c5-1b0ac194e8aa)
+![Screen Recording 2025-05-27 at 11 59 40 AM (1)](https://github.com/user-attachments/assets/eff24eaf-dd92-4241-862e-746051e59d5a)
