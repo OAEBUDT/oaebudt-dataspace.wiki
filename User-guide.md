@@ -598,8 +598,11 @@ When discovering an asset via the federated catalog, there are **two important p
       }
     }
   }
+  ...
+  "countryOfOrganization": "United States",
+  "name": "ITEM Report Publisher XYZ 1st semester",
+  ...
 }
-...
 ```
 * This section contains the **unique identifier of the asset**, @id after "odrl:hasPolicy":  which is necessary to reference the asset unambiguously and start contract negotiations.
 
