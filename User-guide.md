@@ -579,11 +579,11 @@ When discovering an asset via the federated catalog, there are **two important p
 
 ```json
 "dcat:dataset": {
-  "@id": "ITEM_REPORT",
+  "@id": "ITEM_REPORT", // 🔴 important: unique asset ID
   "@type": "dcat:Dataset",
   "odrl:hasPolicy": {
-    "@id": "YWxsb3ctZ3JvdXAtMS1JVEVNX1JFUE9SVA==:SVRFTV9SRVBPUlQ=:MDk2YjhhNTYtY2Q5NC00OTc3LTk0NDktNzg5YzJlNzZhNDI3",
-    "odrl:permission": {
+    "@id": "YWxsb3ctZ3JvdXAtMS1JVEVNX1JFUE9SVA==:SVRFTV9SRVBPUlQ=:MDk2YjhhNTYtY2Q5NC00OTc3LTk0NDktNzg5YzJlNzZhNDI3", // 🔴 important: policy ID
+    "odrl:permission": { // 🔴 important: access control
       "odrl:action": {
         "@id": "odrl:use"
       },
@@ -597,18 +597,23 @@ When discovering an asset via the federated catalog, there are **two important p
         "odrl:rightOperand": "group-1"
       }
     }
-  }
+  },
   ...
+  // 🟠 metadata
   "countryOfOrganization": "United States",
-  "name": "ITEM Report Publisher XYZ 1st semester",
+  "name": "ITEM Report Publisher XYZ 1st semester"
   ...
 }
 ```
-* This section contains the **unique identifier of the asset**, @id after "odrl:hasPolicy":  which is necessary to reference the asset unambiguously and start contract negotiations.
 
-* The odrl:permission section defines the access permissions, specifying which partner group (TrustedGroup) is allowed to use the asset (e.g., "group-1").
+- `@id` after `"dcat:dataset"`: the **unique identifier of the asset**, required to reference and initiate the contract negotiation.
 
-* This section also includes metadata about the report to help recipients understand the asset.
+- `@id` after `"odrl:hasPolicy"`: the **policy ID** that governs access to the asset. One asset can have multiple policies, each granting access under different conditions.
+
+- `odrl:permission`: defines **who can access the asset**. For example, `"group-1"` under `"TrustedGroup"`.
+
+- Includes **metadata** such as the **publisher’s name** and **country**, which help recipients evaluate the asset before requesting access.
+
 
 **2. `dspace:participantId`**
 
@@ -621,6 +626,51 @@ When discovering an asset via the federated catalog, there are **two important p
 ## Contract Negotiation and Agreement
 
 Once a recipient discovers a report asset in the **federated catalog** and selects the report they want to access, they must initiate a **contract negotiation** to formally request access. This negotiation ensures that both the **publisher** and **recipient** agree on the **terms of use**, such as access permissions, before any data transfer takes place.
+
+API RAUEST TOM ITIAL CONTACTION:
+
+```bash
+curl --location 'https://<data-publisher-domain-name>/api/management/v3/contractnegotiations' \
+--header 'Content-Type: application/json' \
+--data '{
+  "@context": [
+    "https://w3id.org/edc/connector/management/v0.0.1"
+  ],
+  "@type": "ContractRequest",
+  "counterPartyAddress": "https://<data-publisher-domain-name>/api/dsp", // 🔴 Publisher doaine nam
+  "counterPartyId": "<data-publisher-did>", // 🔴 Publisher's DID
+  "protocol": "dataspace-protocol-http",
+  "policy": {
+    "@type": "Offer",
+    "@id": "<asset-policy-id>",          // 🔴 Policy ID obtained from catalog
+    "assigner": "<data-publisher-did>",   // 🔴 Publisher's DID
+    "permission": {
+      "action": "use",
+      "constraint": {
+        "leftOperand": "TrustedGroup",
+        "operator": "eq",
+        "rightOperand": "<partner-group>" // 🔴 Partner Group obtained from catalog
+      }
+    },
+    "prohibition": [],
+    "obligation": [],
+    "target": "<asset-id>"               // 🔴 Asset ID obtained from catalog
+  },
+  "callbackAddresses": []
+}'
+```
+
+**Fields to Fill in the Contract Negotiation Request**
+
+| Field                      | Description                                                                 | Example Value                          |
+|---------------------------|-----------------------------------------------------------------------------|----------------------------------------|
+| `<data-publisher-domain-name>` | The domain of the data publisher’s connector                             | `publisher.oaebudt.think-it.io`        |
+| `<data-publisher-did>`    | Decentralized identifier (DID) of the data publisher                        | `did:web:publisher.oaebudt.think-it.io`|
+| `<asset-policy-id>`       | Policy ID governing the asset (from `odrl:hasPolicy` in the catalog)        | `YWxsb3ctZ3JvdXAtMS1...`               |
+| `<partner-group>`         | The group name authorized to access the asset (from `odrl:permission`)      | `group-1`                              |
+| `<asset-id>`              | Unique identifier of the asset (from `dcat:dataset -> @id`)                 | `ITEM_REPORT`                          |
+
+
 
 **Contract Negotiation Statuses:**
 
@@ -638,3 +688,4 @@ The negotiation process goes through several possible statuses:
 
 ⚠️ **Important:**  
 A successful contract negotiation (`FINALIZED`) returns a `contractAgreementId`, which is required in the **next step** to initiate the **data transfer**.
+
