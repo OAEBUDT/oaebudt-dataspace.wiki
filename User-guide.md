@@ -627,7 +627,7 @@ When discovering an asset via the federated catalog, there are **two important p
 
 Once a recipient discovers a report asset in the **federated catalog** and selects the report they want to access, they must initiate a **contract negotiation** to formally request access. This negotiation ensures that both the **publisher** and **recipient** agree on the **terms of use**, such as access permissions, before any data transfer takes place.
 
-API RAUEST TOM ITIAL CONTACTION:
+* API Request to Initiate Contract Negotiation:
 
 ```bash
 curl --location 'https://<data-publisher-domain-name>/api/management/v3/contractnegotiations' \
@@ -637,24 +637,24 @@ curl --location 'https://<data-publisher-domain-name>/api/management/v3/contract
     "https://w3id.org/edc/connector/management/v0.0.1"
   ],
   "@type": "ContractRequest",
-  "counterPartyAddress": "https://<data-publisher-domain-name>/api/dsp", // 🔴 Publisher doaine nam
-  "counterPartyId": "<data-publisher-did>", // 🔴 Publisher's DID
+  "counterPartyAddress": "https://<data-publisher-domain-name>/api/dsp",
+  "counterPartyId": "<data-publisher-did>",
   "protocol": "dataspace-protocol-http",
   "policy": {
     "@type": "Offer",
-    "@id": "<asset-policy-id>",          // 🔴 Policy ID obtained from catalog
-    "assigner": "<data-publisher-did>",   // 🔴 Publisher's DID
+    "@id": "<asset-policy-id>",
+    "assigner": "<data-publisher-did>",
     "permission": {
       "action": "use",
       "constraint": {
         "leftOperand": "TrustedGroup",
         "operator": "eq",
-        "rightOperand": "<partner-group>" // 🔴 Partner Group obtained from catalog
+        "rightOperand": "<partner-group>"
       }
     },
     "prohibition": [],
     "obligation": [],
-    "target": "<asset-id>"               // 🔴 Asset ID obtained from catalog
+    "target": "<asset-id>"
   },
   "callbackAddresses": []
 }'
@@ -662,15 +662,13 @@ curl --location 'https://<data-publisher-domain-name>/api/management/v3/contract
 
 **Fields to Fill in the Contract Negotiation Request**
 
-| Field                      | Description                                                                 | Example Value                          |
-|---------------------------|-----------------------------------------------------------------------------|----------------------------------------|
-| `<data-publisher-domain-name>` | The domain of the data publisher’s connector                             | `publisher.oaebudt.think-it.io`        |
-| `<data-publisher-did>`    | Decentralized identifier (DID) of the data publisher                        | `did:web:publisher.oaebudt.think-it.io`|
-| `<asset-policy-id>`       | Policy ID governing the asset (from `odrl:hasPolicy` in the catalog)        | `YWxsb3ctZ3JvdXAtMS1...`               |
-| `<partner-group>`         | The group name authorized to access the asset (from `odrl:permission`)      | `group-1`                              |
-| `<asset-id>`              | Unique identifier of the asset (from `dcat:dataset -> @id`)                 | `ITEM_REPORT`                          |
-
-
+| Field                         | Description                                                               | Example Value                          | Obtained From                          |
+|------------------------------|---------------------------------------------------------------------------|----------------------------------------|----------------------------------------|
+| `<data-publisher-domain-name>` | The domain of the data publisher’s connector                              | `publisher.oaebudt.think-it.io`        | Known participant setup / catalog URL  |
+| `<data-publisher-did>`       | Decentralized identifier (DID) of the data publisher                       | `did:web:publisher.oaebudt.think-it.io`| Catalog response (`dspace:participantId`) |
+| `<asset-policy-id>`          | Policy ID governing the asset                                              | `YWxsb3ctZ3JvdXAtMS1...`               | Catalog → `odrl:hasPolicy → @id`       |
+| `<partner-group>`            | The group name authorized to access the asset                              | `group-1`                              | Catalog → `odrl:permission → rightOperand` |
+| `<asset-id>`                 | Unique identifier of the asset                                             | `ITEM_REPORT`                          | Catalog → `dcat:dataset → @id`         |
 
 **Contract Negotiation Statuses:**
 
