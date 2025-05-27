@@ -630,7 +630,7 @@ Once a recipient discovers a report asset in the **federated catalog** and selec
 * API Request to Initiate Contract Negotiation:
 
 ```bash
-curl --location 'https://<data-publisher-domain-name>/api/management/v3/contractnegotiations' \
+curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/management/v3/contractnegotiations' \
 --header 'Content-Type: application/json' \
 --data '{
   "@context": [
@@ -664,7 +664,6 @@ curl --location 'https://<data-publisher-domain-name>/api/management/v3/contract
 
 | Field                         | Description                                                               | Example Value                          | Obtained From                          |
 |------------------------------|---------------------------------------------------------------------------|----------------------------------------|----------------------------------------|
-| `<data-publisher-domain-name>` | The domain of the data publisher’s connector                              | `publisher.oaebudt.think-it.io`        | Known participant setup / catalog URL  |
 | `<data-publisher-did>`       | Decentralized identifier (DID) of the data publisher                       | `did:web:publisher.oaebudt.think-it.io`| Catalog response (`dspace:participantId`) |
 | `<asset-policy-id>`          | Policy ID governing the asset                                              | `YWxsb3ctZ3JvdXAtMS1...`               | Catalog → `odrl:hasPolicy → @id`       |
 | `<partner-group>`            | The group name authorized to access the asset                              | `group-1`                              | Catalog → `odrl:permission → rightOperand` |
