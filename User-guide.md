@@ -532,3 +532,42 @@ After discovering the dataspace, if a recipient decides they want access to a sp
 If the negotiation is successful, the process advances to the **data transfer** stage. During this step, the recipient’s connector is responsible for retrieving the report directly from the data publisher’s source system.
 
 The following sections will detail each step—**catalog discovery**, **contract negotiation**, and **data transfer**—with example API requests and UI screenshots for clarity.
+
+## Fechting the catalog
+
+As described in the [OAeBUDT Dataspace Architecture](https://github.com/OAEBUDT/oaebudt-dataspace/blob/develop/docs/PoC-Proposal-architecture.png), each participant operates their own **federated catalog** inside their contexte.
+
+The federated catalog is responsible for **crawling other connectors** and **caching the assets available** within the dataspace. This decentralized approach ensures that the federated catalog always holds an up-to-date cache of all assets shared within the dataspace. By default, the catalog refreshes approximately every **5 seconds** to update its cached information.
+
+The catalog enables recipients to:
+
+- Retrieve a list of assets representing usage reports shared within the dataspace.
+- Review metadata properties describing each report (but not the report content itself).
+- Choose which report asset they want to request access to.
+
+⚠️ **Important:** When fetching the catalog, only the metadata of each report is displayed, along with information related to access definitions and connection details—such as the type of the distribution (e.g., HttpData-PUSH, S3—though S3 is out of scope). 
+
+The actual report content remains secure and accessible **only after access is granted** during the later consumption process. 
+
+Therefore, providing clear and detailed metadata when publishing an asset is essential to help recipients evaluate and decide if they want to request access to the report.
+
+The catalog fetching process is performed via API requests.
+
+**API Request to fetch the catalog**
+
+```bash
+curl --location 'https://<your-participant-domain-name>/api/catalog/v1alpha/catalog/query' \
+--header 'Content-Type: application/json' \
+--data '{
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
+  },
+  "@type": "QuerySpec"
+}' | jq
+```
+
+⚠️ **Important:** As a recipient, do **not** forget to set your authorization token in the **Authorization** tab within Postman after obtaining it, as described here: [Authorization](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/User-guide#authentication-and-token-retrieval).  
+Authentication is handled the same way for both publishers and recipients.
+
+[![Fetch the catalog](https://github.com/user-attachments/assets/6b446bf6-6997-4345-9b5e-ead9f38d4471)](https://github.com/user-attachments/assets/6b446bf6-6997-4345-9b5e-ead9f38d4471)
+
