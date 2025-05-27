@@ -553,7 +553,7 @@ Therefore, providing clear and detailed metadata when publishing an asset is ess
 
 The catalog fetching process is performed via API requests.
 
-**API Request to fetch the catalog**
+**API Request to fetch the catalog**:
 
 ```bash
 curl --location 'https://<your-participant-domain-name>/api/catalog/v1alpha/catalog/query' \
@@ -570,4 +570,51 @@ curl --location 'https://<your-participant-domain-name>/api/catalog/v1alpha/cata
 Authentication is handled the same way for both publishers and recipients.
 
 [![Fetch the catalog](https://github.com/user-attachments/assets/6b446bf6-6997-4345-9b5e-ead9f38d4471)](https://github.com/user-attachments/assets/6b446bf6-6997-4345-9b5e-ead9f38d4471)
+
+### Key Components of an Asset in the Federated Catalog
+
+When discovering an asset via the federated catalog, there are **two important parts** that provide essential information:
+
+**1. `dcat:dataset`**
+
+```json
+"dcat:dataset": {
+  "@id": "ITEM_REPORT",
+  "@type": "dcat:Dataset",
+  "odrl:hasPolicy": {
+    "@id": "YWxsb3ctZ3JvdXAtMS1JVEVNX1JFUE9SVA==:SVRFTV9SRVBPUlQ=:MDk2YjhhNTYtY2Q5NC00OTc3LTk0NDktNzg5YzJlNzZhNDI3",
+    "odrl:permission": {
+      "odrl:action": {
+        "@id": "odrl:use"
+      },
+      "odrl:constraint": {
+        "odrl:leftOperand": {
+          "@id": "TrustedGroup"
+        },
+        "odrl:operator": {
+          "@id": "odrl:eq"
+        },
+        "odrl:rightOperand": "group-1"
+      }
+    }
+  }
+}
+...
+```
+* This section contains the **unique identifier of the asset**, @id after "odrl:hasPolicy":  which is necessary to reference the asset unambiguously and start contract negotiations.
+
+* The odrl:permission section defines the access permissions, specifying which partner group (TrustedGroup) is allowed to use the asset (e.g., "group-1").
+
+* This section also includes metadata about the report to help recipients understand the asset.
+
+**2. `dspace:participantId`**
+
+```json
+"dspace:participantId": "did:web:publisher.oaebudt.think-it.io"
+```
+
+* This field identifies the publisher of the asset using a decentralized identifier (DID), ensuring traceability and authenticity.
+
+## Contract negotiation and agrrement
+
 
