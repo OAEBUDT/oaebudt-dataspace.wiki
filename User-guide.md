@@ -627,7 +627,7 @@ When discovering an asset via the federated catalog, there are **two important p
 
 Once a recipient discovers a report asset in the **federated catalog** and selects the report they want to access, they must initiate a **contract negotiation** to formally request access. This negotiation ensures that both the **publisher** and **recipient** agree on the **terms of use**, such as access permissions, before any data transfer takes place.
 
-* API Request to Initiate Contract Negotiation:
+**API Request to Initiate Contract Negotiation:**
 
 ```bash
 curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/management/v3/contractnegotiations' \
@@ -657,17 +657,20 @@ curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/manag
     "target": "<asset-id>"
   },
   "callbackAddresses": []
-}'
+}' | jq
 ```
 
-**Fields to Fill in the Contract Negotiation Request**
+**Fields to Fill in the Contract Negotiation Request:**
 
 | Field                         | Description                                                               | Example Value                          | Obtained From                          |
 |------------------------------|---------------------------------------------------------------------------|----------------------------------------|----------------------------------------|
 | `<data-publisher-did>`       | Decentralized identifier (DID) of the data publisher                       | `did:web:publisher.oaebudt.think-it.io`| Catalog response (`dspace:participantId`) |
 | `<asset-policy-id>`          | Policy ID governing the asset                                              | `YWxsb3ctZ3JvdXAtMS1...`               | Catalog → `odrl:hasPolicy → @id`       |
-| `<partner-group>`            | The group name authorized to access the asset                              | `group-1`                              | Catalog → `odrl:permission → rightOperand` |
+| `<partner-group>`            | The partner group name authorized to access the asset                              | `group-1`                              | Catalog → `odrl:permission → rightOperand` |
 | `<asset-id>`                 | Unique identifier of the asset                                             | `ITEM_REPORT`                          | Catalog → `dcat:dataset → @id`         |
+
+![Screenshot 2025-05-27 at 6 49 21 PM](https://github.com/user-attachments/assets/fead1fb1-3222-4d0c-a31d-13a50e03868c)
+
 
 **Contract Negotiation Statuses:**
 
