@@ -618,6 +618,23 @@ When discovering an asset via the federated catalog, there are **two important p
 "dspace:participantId": "did:web:publisher.oaebudt.think-it.io"
 ```
 
-## Contract negotiation and agrrement
+## Contract Negotiation and Agreement
 
+Once a recipient discovers a report asset in the **federated catalog** and selects the report they want to access, they must initiate a **contract negotiation** to formally request access. This negotiation ensures that both the **publisher** and **recipient** agree on the **terms of use**, such as access permissions, before any data transfer takes place.
 
+**Contract Negotiation Statuses:**
+
+The negotiation process goes through several possible statuses:
+
+- **`REQUESTED`**:  
+  The contract request has been submitted and is being validated by the publisher’s connector. At this stage, the publisher’s connector checks if the recipient meets the conditions defined in the asset’s plolcy such as `accessDefinition` (e.g., belongs to the required partner group). 
+
+- **`FINALIZED`**:  
+  The negotiation was successful. Both parties agreed on the contract, and the terms of access are fully satisfied according to the asset's policy.
+
+- **`TERMINATED`**:  
+  The negotiation was rejected. This may happen if the recipient does not meet the conditions defined in the access policy (e.g., not part of the authorized group), if other validation criteria are not met, or if there is a technical issue during the process.  
+  You can view detailed error messages or reasons for termination in the logs of both the recipient and publisher connectors for troubleshooting.
+
+⚠️ **Important:**  
+A successful contract negotiation (`FINALIZED`) returns a `contractAgreementId`, which is required in the **next step** to initiate the **data transfer**.
