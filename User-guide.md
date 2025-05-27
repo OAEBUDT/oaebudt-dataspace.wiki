@@ -447,7 +447,7 @@ It’s strongly recommended to include meaningful values apart from the required
 
 The image below shows a successful API request sent to the connector to create an Asset.
 
-[![View Asset Example](https://github.com/user-attachments/assets/0cfb1abf-5431-4397-9a40-b545532d55b5)](https://github.com/user-attachments/assets/0cfb1abf-5431-4397-9a40-b545532d55b5)
+[![View Asset Example](https://github.com/user-attachments/assets/e90d8322-d09a-4593-8166-350749b7b862)](https://github.com/user-attachments/assets/e90d8322-d09a-4593-8166-350749b7b862)
 
 ### File-Based Report
 
