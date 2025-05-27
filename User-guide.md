@@ -472,13 +472,12 @@ Once created, the asset is published to the dataspace and becomes discoverable b
 |------------------|--------|-----------------------------------------------------------------------------|
 | `file`            | File   | The usage report file (must be in JSON format)                              |
 | `title`           | String | Descriptive title for the report                                            |
-| `metadata`        | Object | Additional report information (can be empty, but the field is required)     |
+| `metadata`        | Object | Additional report information                                               |
 | `reportType`      | String | Report category – supports `"ITEM_REPORT"` or `"TITLE_REPORT"`              |
 | `accessDefinition` | String  | Name of the Partner Group allowed to access the report. Must start with `"allow-"`, e.g. `"allow-group-1"` |
 
 **Optional Fields**
-
-- While the `metadata` field is **required**, its contents are **fully customizable**.
+- Apart from the required metadata according to the OAeBUDT Participant Rulebook, you are free to add any other information about your asset.
 - You may include any attributes relevant to your report—just ensure they follow valid JSON syntax.
 
 Example: API Request to Upload Report File
@@ -490,14 +489,20 @@ curl --location 'https://<your-participant-domain-name>/api/web/report/upload' \
 --form 'reportType="ITEM_REPORT"' \
 --form 'accessDefinition="allow-group-1"' \
 --form 'metadata="{
-  \"report_id\": \"TR_B1_2024_UMich\",
-  \"report_type\": \"TR_B1\",
-  \"publisher\": \"Publisher XYZ\",
-  \"isbn\": \"xxxxxx\",
-  \"data_accuracy_level\": 3,
-  \"schema_version\": \"Release 5.1.0\",
-  \"date_start\": \"2025-01-01\",
-  \"date_end\": \"2025-06-01\"
+  \"legalOrganizationName\": \"University XYZ\",
+  \"countryOfOrganization\": \"United States\",
+  \"organizationWebsite\": \"https://www.example-press.org\",
+  \"contactPerson\": \"Jane Smith\",
+  \"contactEmail\": \"jane.smith@example-press.org\",
+  \"dataProcessingDescription\": \"Raw usage logs are processed using COUNTER Release 5 processing rules...\",
+  \"qualityAssuranceMeasures\": \"Monthly data validation process including outlier detection, completeness checking...\",
+  \"dataLicensingTerms\": \"Data is provided under CC-BY license...\",
+  \"dataAccuracyLevel\": 3,
+  \"dataGenerationTransparencyLevel\": 2,
+  \"dataDeliveryReliabilityLevel\": 3,
+  \"dataFrequencyLevel\": 2,
+  \"dataGranularityLevel\": 2,
+  \"dataConsistencyLevel\": 2
 }"'
 ```
 **Note:**  
