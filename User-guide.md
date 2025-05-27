@@ -250,6 +250,40 @@ In this case, the publisher uploads the file directly to the dataspace using an 
 
 > Note: For now, **only the JSON format** is supported for this approach.
 
+### Metadata Rulebook
+
+The OAeBUDT Interoperable Data Space requires standardized metadata from data publishers when creating an asset that represents a report.
+
+According to the OAeBUDT Participant Rulebook, specific information must be disclosed for each data feed connected to the dataspace. This metadata must be included as key-value pairs in the metadata field of the asset.
+
+For full details about required attributes and validation rules, refer to the GitHub issue: 
+[OAeBUDT Dataspace Issue #115](https://github.com/OAEBUDT/oaebudt-dataspace/issues/115)
+
+**Required Metadata:**
+
+Below is a sample metadata block that conforms to the rulebook:
+
+```json
+"metadata": {
+  "legalOrganizationName": "University XYZ",
+  "countryOfOrganization": "United States",
+  "organizationWebsite": "https://www.example-press.org",
+  "contactPerson": "Jane Smith",
+  "contactEmail": "jane.smith@example-press.org",
+  "dataProcessingDescription": "Raw usage logs are processed using COUNTER Release 5 processing rules...",
+  "qualityAssuranceMeasures": "Monthly data validation process including outlier detection, completeness checking...",
+  "dataLicensingTerms": "Data is provided under CC-BY license...",
+  "dataAccuracyLevel": 3,
+  "dataGenerationTransparencyLevel": 2,
+  "dataDeliveryReliabilityLevel": 3,
+  "dataFrequencyLevel": 2,
+  "dataGranularityLevel": 2,
+  "dataConsistencyLevel": 2
+}
+```
+⚠️ Note:
+If your API request includes incorrect or invalid metadata, the API will return an error. These fields are required, but you're free to include additional custom metadata as needed — just ensure it's valid JSON.
+
 ### Web-Hosted Report 
 
 #### Preparing the Report
@@ -281,7 +315,7 @@ Creating the asset allows the dataspace to understand:
 | Field            | Type    | Description                                                                 |
 |------------------|---------|-----------------------------------------------------------------------------|
 | `title`          | String  | Descriptive title for the report                                            |
-| `metadata`       | Object  | Additional report information (can be empty, but the field is required)     |
+| `metadata`       | Object  | Additional report informatin  |
 | `reportType`     | String  | Report category – currently supports `"ITEM_REPORT"` or `"TITLE_REPORT"`    |
 | `accessDefinition` | String  | Name of the Partner Group allowed to access the report. Must start with `"allow-"`, e.g. `"allow-group-1"` |
 | `url`            | String  | Public web link to the hosted report                                        |
@@ -296,8 +330,7 @@ Creating the asset allows the dataspace to understand:
 | `authCode`       | String  | Authorization value (e.g., `"Bearer abc123token"`)                          |
 
 - **Metadata content**:  
-  While the `"metadata"` field itself is mandatory, its contents are fully customizable.  
-  You may include any attributes relevant to your report—just ensure they follow valid JSON format.
+Apart from the required metadata according to the OAeBUDT Participant Rulebook, you are free to add any other information about your asset.
 
 - **Authorization information**:  
   If the report is protected using an **authorization mechanism** (such as a bearer token), you must provide the necessary credentials so the system can access the report.  
@@ -319,13 +352,27 @@ Creating the asset allows the dataspace to understand:
 
   // 🔴 Mandatory (field itself is required; contents are optional)
   "metadata": {
+    // 🔴 Mandatory
+    "legalOrganizationName": "University XYZ",
+    "countryOfOrganization": "United States",
+    "organizationWebsite": "https://www.example-press.org",
+    "contactPerson": "Jane Smith",
+    "contactEmail": "jane.smith@example-press.org",
+    "dataProcessingDescription": "Raw usage logs are processed using COUNTER Release 5 processing rules...",
+    "qualityAssuranceMeasures": "Monthly data validation process including outlier detection, completeness checking...",
+    "dataLicensingTerms": "Data is provided under CC-BY license...",
+    "dataAccuracyLevel": 3,
+    "dataGenerationTransparencyLevel": 2,
+    "dataDeliveryReliabilityLevel": 3,
+    "dataFrequencyLevel": 2,
+    "dataGranularityLevel": 2,
+    "dataConsistencyLevel": 2
+
     // 🟠 Optional metadata content
     "report_id": "TR_B1_2024_UMich",
     "report_type": "TR_B1",
     "publisher": "University of Michigan Press",
     "isbn": "xxxxxx",
-    "data_source": "Fulcrum",
-    "data_accuracy_level": 3,
     "schema_version": "Release 5.1.0",
     "date_start": "2024-01-01",
     "date_end": "2024-03-31"
@@ -368,7 +415,22 @@ curl --location 'https://<your-participant-domain-name>/api/web/report' \
 --header 'Content-Type: application/json' \
 --data '{
   "title": "ITEM Report Publisher XYZ 1st semester",
-  "metadata": {},
+  "metadata": {
+    "legalOrganizationName": "University XYZ",
+    "countryOfOrganization": "United States",
+    "organizationWebsite": "https://www.example-press.org",
+    "contactPerson": "Jane Smith",
+    "contactEmail": "jane.smith@example-press.org",
+    "dataProcessingDescription": "Raw usage logs are processed using COUNTER Release 5 processing rules...",
+    "qualityAssuranceMeasures": "Monthly data validation process including outlier detection, completeness checking...",
+    "dataLicensingTerms": "Data is provided under CC-BY license...",
+    "dataAccuracyLevel": 3,
+    "dataGenerationTransparencyLevel": 2,
+    "dataDeliveryReliabilityLevel": 3,
+    "dataFrequencyLevel": 2,
+    "dataGranularityLevel": 2,
+    "dataConsistencyLevel": 2 
+  },
   "reportType": "ITEM_REPORT",
   "accessDefinition": "allow-group-1",
   "url": "https://report.oaebudt.think-it.io/report.json",
@@ -378,29 +440,8 @@ curl --location 'https://<your-participant-domain-name>/api/web/report' \
 ```
 
 Recommended (Add Metadata for Better Identification):
-While the metadata field can technically be empty, it’s strongly recommended to include meaningful values. This enhances discoverability, processing, and understanding of the report.
+It’s strongly recommended to include meaningful values apart from the required metadata related to the OAeBUDT Rulebook. This enhances the discoverability, processing, and understanding of the report.
 
-```bash
-curl --location 'https://<your-participant-domain-name>/api/web/report' \
---header 'Content-Type: application/json' \
---data '{
-  "title": "ITEM Report Publisher XYZ 1st semester",
-  "metadata": {
-        "report_id": "TR_B1_2024_UMich",
-        "report_type": "TR_B1",
-        "publisher": "Publisher XYZ",
-        "data_accuracy_level": 3,
-        "schema_version": "Release 5.1.0",
-        "date_start": "2025-01-01",
-        "date_end": "2025-06-01"
-  },
-  "reportType": "ITEM_REPORT",
-  "accessDefinition": "allow-group-1",
-  "url": "https://report.oaebudt.think-it.io/report.json",
-  "method": "GET",
-  "headers": {}
-}' | jq
-```
 > Note:
 > In this example, the report URL is not protected by any authorization mechanism, so authorization fields are absent from the request.
 
