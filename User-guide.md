@@ -840,10 +840,18 @@ API Request to Fetch the Usage Data Report:
 curl --location 'https://<data-publisher-domain-name>/api/public' \
 --header 'Authorization: <access-token-from-edr>' | jq
 ```
+> ⚠️ **Important:** Make sure to:
+> * Use the **publisher's domain name** in the URL (not your own as the recipient), as this is the **public endpoint of the publisher's connector**.
+> * Replace `<access-token-from-edr>` with the actual token you received during the **"Get Access Token for EDR"** step. The `<access-token-from-edr>` should be included in the **Authorization header**.
 
-⚠️ **Important:** Make sure to:
+[!Fetch the Usage Data Report](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)
 
-* Use the **publisher's domain name** in the URL (not your own as the recipient), as this is the **public endpoint of the publisher's connector**.
 
-* Replace `<access-token-from-edr>` with the actual token you received during the **"Get Access Token for EDR"** step. The `<access-token-from-edr>` should be included in the **Authorization header**.
+## Conclusion
 
+This user guide has demonstrated the end-to-end flow of data sharing in the dataspace from both the **publisher's** and **recipient's** perspectives:
+* **How to authenticate and obtain an API access token** to interact securely with your connector.
+* How a **publisher** creates and publishes an asset representing a data usage report with access policies that specify which partner groups are authorized to access the data.
+* How a **recipient** discovers assets in the federated catalog and evaluates metadata to decide which report to request.
+* How the recipient initiates a **contract negotiation** to request access based on the publisher's defined policies.
+* Upon successful negotiation, how the **data transfer** process is initiated, allowing the recipient to securely pull the report data directly from the publisher's public endpoint.
