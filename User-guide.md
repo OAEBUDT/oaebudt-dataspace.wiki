@@ -827,3 +827,21 @@ curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/manag
 
 [![Get Access Token](https://github.com/user-attachments/assets/7062e9ba-32d0-498c-8e2f-7fc20f272739)](https://github.com/user-attachments/assets/7062e9ba-32d0-498c-8e2f-7fc20f272739)
 
+## Fetch the Usage Data Report
+Now that the **access token** has been successfully retrieved, you can use it to access the **usage data report**.
+
+This is done by sending a request directly to the **publisher's connector**, specifically pulling the report from its **public endpoint**. This is possible because the data transfer method used is **HttpData-PULL**, which allows the recipient to retrieve the data on demand.
+
+Using the **publisher's public endpoint** and the **access token** obtained in the previous step, you can now retrieve the usage data report.
+
+API Request to Fetch the Usage Data Report:
+
+```bash
+curl --location 'https://<data-publisher-domain-name>/api/public' \
+--header 'Authorization: <access-token-from-edr>' | jq
+```
+
+⚠️ **Important:** Make sure to:
+* Use the **publisher's domain name** in the URL (not your own as the recipient), as this is the **public endpoint of the publisher's connector**.
+* Replace `<access-token-from-edr>` with the actual token you received during the **"Get Access Token for EDR"** step. The `<access-token-from-edr>` should be included in the **Authorization header**.
+
