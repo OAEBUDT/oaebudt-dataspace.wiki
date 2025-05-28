@@ -834,7 +834,7 @@ This is done by sending a request directly to the **publisher's connector**, spe
 
 Using the **publisher's public endpoint** and the **access token** obtained in the previous step, you can now retrieve the usage data report.
 
-API Request to Fetch the Usage Data Report:
+**API Request to Fetch the Usage Data Report:**
 
 ```bash
 curl --location 'https://<data-publisher-domain-name>/api/public' \
