@@ -846,7 +846,7 @@ curl --location 'https://<data-publisher-domain-name>/api/public' \
 
 [![Fetch the Usage Data Report](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)
 
-## Conclusion
+# Conclusion
 
 This user guide has demonstrated the end-to-end flow of data sharing in the dataspace from both the **publisher's** and **recipient's** perspectives:
 * **How to authenticate and obtain an API access token** to interact securely with your connector.
