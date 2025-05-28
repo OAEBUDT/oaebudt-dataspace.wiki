@@ -757,7 +757,7 @@ When a transfer is initiated, the API returns a **transfer process ID**. Using t
 **API Request to Retrieve Data Transfer Process Status by ID:**
 
 ```bash
-curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/management/v3/transferprocesses/<contract-negotiation-id>' | jq
+curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/management/v3/transferprocesses/<transfer-process-id>' | jq
 ```
 
 [![Transfer Process Status](https://github.com/user-attachments/assets/72b65661-81bd-46de-a43c-8f312885c6f1)](https://github.com/user-attachments/assets/72b65661-81bd-46de-a43c-8f312885c6f1)
@@ -796,8 +796,6 @@ This step is required to obtain the **access token** that allows you to retrieve
 
 This is done by sending a **request to an API that returns all Endpoint Data References (EDRs)** currently held by your connector — similar to a cache.
 
-From the response, you can find the specific EDR related to your transfer by matching the `@id` with the `transferProcessId` you received when the transfer was initiated. The response will also include other important information, such as the asset ID, the publisher (provider) ID, the contract agreement ID, and the contract negotiation ID.
-
 **API Request to Retrieve Endpoint Data Reference:**
 
 ```bash
@@ -811,7 +809,21 @@ curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/manag
 }' | jq
 ```
 
-[![Get EDR](https://github.com/user-attachments/assets/b36adfeb-aa4e-4f88-82b4-4a9b2c3831ad)](https://github.com/user-attachments/assets/b36adfeb-aa4e-4f88-82b4-4a9b2c3831ad
+[![Get EDR](https://github.com/user-attachments/assets/b36adfeb-aa4e-4f88-82b4-4a9b2c3831ad)](https://github.com/user-attachments/assets/b36adfeb-aa4e-4f88-82b4-4a9b2c3831ad)
+
+From the response, you can find the specific EDR related to your transfer by matching the `@id` with the `transferProcessId` you received when the transfer was initiated. The response will also include other important information, such as the asset ID, the publisher (provider) ID, the contract agreement ID, and the contract negotiation ID.
+
+### Get access token for EDR
+
+After retrieving the `transferProcessId` from the EDR, you can use it to request the **access token**. This token allows you to fetch the **usage data report** from the **publisher connector's public endpoint**.
 
 
+**API Request to Retrieve Access Token for EDR:**
+
+```bash
+curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/management/v3/edrs/<transfer-process-id>/dataaddress' | jq
+```
+> ⚠️ Don't forget to replace <transfer-process-id> with the actual ID returned in the EDR response (@id field).
+
+[![Get Access Token](https://github.com/user-attachments/assets/7062e9ba-32d0-498c-8e2f-7fc20f272739)](https://github.com/user-attachments/assets/7062e9ba-32d0-498c-8e2f-7fc20f272739)
 
