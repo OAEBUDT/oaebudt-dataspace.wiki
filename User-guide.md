@@ -696,6 +696,7 @@ curl --location 'https://<your-participant-domain-name>/api/management/v3/contra
 ```bash
 curl --location 'https://<your-participant-domain-name>/api/management/v3/contractnegotiations/<contract-negotiation-id>' | jq
 ```
+[![Contract Negotiation Status](https://github.com/user-attachments/assets/8884cd87-1630-4a15-9f2c-16ece2760691)](https://github.com/user-attachments/assets/8884cd87-1630-4a15-9f2c-16ece2760691)
 
 **Contract Negotiation Statuses:**
 
