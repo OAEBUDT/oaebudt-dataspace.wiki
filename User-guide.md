@@ -669,8 +669,33 @@ curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/manag
 | `<partner-group>`            | The partner group name authorized to access the asset                              | `group-1`                              | Catalog → `odrl:permission → rightOperand` |
 | `<asset-id>`                 | Unique identifier of the asset                                             | `ITEM_REPORT`                          | Catalog → `dcat:dataset → @id`         |
 
-![Screenshot 2025-05-27 at 6 49 21 PM](https://github.com/user-attachments/assets/fead1fb1-3222-4d0c-a31d-13a50e03868c)
+[![Initiate Contract Negotiation](https://github.com/user-attachments/assets/e682b8b6-8689-47ee-8f95-44c62adaa344)](https://github.com/user-attachments/assets/e682b8b6-8689-47ee-8f95-44c62adaa344)
 
+**Note:** When you send your contract negotiation API request, you will receive a response that includes the Contract Negotiation ID.
+This ID is important to track the status of the negotiation (e.g., requested, finalized, or terminated).
+
+**Retireve Contracts Negotiation:**
+
+you can check the status of the croncta ngjetion that you have beeninsiitiaie woth other parutpeints thdout an api reuatest:
+
+**API Request to Retrieve Contract Negotiation List:**
+
+```bash
+curl --location 'https://<your-participant-domain-name>/api/management/v3/contractnegotiations/request' \
+--header 'Content-Type: application/json' \
+--data '{
+  "@context": [
+    "https://w3id.org/edc/connector/management/v0.0.1"
+  ],
+  "@type": "QuerySpec"
+}' | jq
+```
+
+**API Request to Retrieve Contract Negotiation by its ID:**
+
+```bash
+curl --location 'https://<your-participant-domain-name>/api/management/v3/contractnegotiations/<contract-negotiation-id>' | jq
+```
 
 **Contract Negotiation Statuses:**
 
