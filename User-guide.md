@@ -792,3 +792,26 @@ This step is required to obtain the **access token** that allows you to retrieve
 
 - **Get the Access Token**: Use the `transferProcessId` from the previous step in the URL path to request the **access token**. This token is needed to authenticate your request to the publisher's public data endpoint.
 
+### Get the Endpoint Data Reference
+
+This is done by sending a **request to an API that returns all Endpoint Data References (EDRs)** currently held by your connector — similar to a cache.
+
+From the response, you can find the specific EDR related to your transfer by matching the `@id` with the `transferProcessId` you received when the transfer was initiated. The response will also include other important information, such as the asset ID, the publisher (provider) ID, the contract agreement ID, and the contract negotiation ID.
+
+**API Request to Retrieve Endpoint Data Reference:**
+
+```bash
+curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/management/v3/edrs/request' \
+--header 'Content-Type: application/json' \
+--data '{
+  "@context": [
+    "https://w3id.org/edc/connector/management/v0.0.1"
+  ],
+  "@type": "QuerySpec"
+}' | jq
+```
+
+[![Get EDR](https://github.com/user-attachments/assets/b36adfeb-aa4e-4f88-82b4-4a9b2c3831ad)](https://github.com/user-attachments/assets/b36adfeb-aa4e-4f88-82b4-4a9b2c3831ad
+
+
+
