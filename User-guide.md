@@ -777,7 +777,18 @@ curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/manag
 }' | jq
 ```
 
-⚠️ **Important:**  
-The type of data transfer that we are using here (HttpData-PULL) means that we can fetch data from the publisher connector's public endpoint, as we would query any other REST API. However, an access token is needed to authenticate the request. This access token is provided to the recipient in the form of an EndpointDataReference (EDR). We must thus query the recipient's EDR endpoint to obtain the token.
+⚠️ **Notes:**  
+We are using a type of data transfer called **HttpData-PULL**. This means we can get the data directly from the **publisher's public API**, just like calling any regular website or service.
 
+However, to access the data, we need a special **access token** (like a temporary password). This token is given to the recipient as part of something called an **Endpoint Data Reference (EDR)**.
+
+To get this token, the recipient must **call their own EDR endpoint** — a special API that gives them the token needed to download the data.
+
+## Retrieve Endpoint Data Reference (EDR)
+
+This step is required to obtain the **access token** that allows you to retrieve **the usage data report** from the **publisher connector's public endpoint**. This is done in two steps:
+
+- **Get the Endpoint Data Reference**: Making a request to retrieve the **Endpoint Data Reference (EDR)** and noting the value of the `@id` field. This value should match the `transferProcessId` you received when the data transfer was initiated.
+
+- **Get the Access Token**: Use the `transferProcessId` from the previous step in the URL path to request the **access token**. This token is needed to authenticate your request to the publisher's public data endpoint.
 
