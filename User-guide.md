@@ -844,8 +844,7 @@ curl --location 'https://<data-publisher-domain-name>/api/public' \
 > * Use the **publisher's domain name** in the URL (not your own as the recipient), as this is the **public endpoint of the publisher's connector**.
 > * Replace `<access-token-from-edr>` with the actual token you received during the **"Get Access Token for EDR"** step. The `<access-token-from-edr>` should be included in the **Authorization header**.
 
-[!Fetch the Usage Data Report](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)
-
+[![Fetch the Usage Data Report](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)
 
 ## Conclusion
 
