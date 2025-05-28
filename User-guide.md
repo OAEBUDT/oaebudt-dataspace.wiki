@@ -674,14 +674,14 @@ curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/manag
 **Note:** When you send your contract negotiation API request, you will receive a response that includes the Contract Negotiation ID.
 This ID is important to track the status of the negotiation (e.g., requested, finalized, or terminated).
 
-**Retireve Contracts Negotiation:**
+**Retrieve Contracts Negotiation:**
 
-you can check the status of the croncta ngjetion that you have beeninsiitiaie woth other parutpeints thdout an api reuatest:
+This request fetches the list of contract negotiations you have initiated with other participants.
 
 **API Request to Retrieve Contract Negotiation List:**
 
 ```bash
-curl --location 'https://<your-participant-domain-name>/api/management/v3/contractnegotiations/request' \
+curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/management/v3/contractnegotiations/request' \
 --header 'Content-Type: application/json' \
 --data '{
   "@context": [
@@ -694,8 +694,9 @@ curl --location 'https://<your-participant-domain-name>/api/management/v3/contra
 **API Request to Retrieve Contract Negotiation by its ID:**
 
 ```bash
-curl --location 'https://<your-participant-domain-name>/api/management/v3/contractnegotiations/<contract-negotiation-id>' | jq
+curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/management/v3/contractnegotiations/<contract-negotiation-id>' | jq
 ```
+
 [![Contract Negotiation Status](https://github.com/user-attachments/assets/8884cd87-1630-4a15-9f2c-16ece2760691)](https://github.com/user-attachments/assets/8884cd87-1630-4a15-9f2c-16ece2760691)
 
 **Contract Negotiation Statuses:**
@@ -714,4 +715,69 @@ The negotiation process goes through several possible statuses:
 
 ⚠️ **Important:**  
 A successful contract negotiation (`FINALIZED`) returns a `contractAgreementId`, which is required in the **next step** to initiate the **data transfer**.
+
+[![Contract Agreement](https://github.com/user-attachments/assets/3838c05b-66b4-4e65-b72a-27f3e166414b)](https://github.com/user-attachments/assets/3838c05b-66b4-4e65-b72a-27f3e166414b)
+
+## Transfer Process Initiation
+
+Once the **contract negotiation is successfully finalized** and you have retrieved the **contract agreement ID**, you can initiate the **data transfer**.
+
+This step marks the beginning of the actual transfer process between the two connectors — the **publisher** and the **recipient**.
+
+The transfer process is initiated using the Contract Agreement ID, which serves as a reference to the agreed terms between both parties.
+It also links directly to the specific asset (i.e., the report) that the recipient wants to access, ensuring that the transfer is properly authorized and aligned with the conditions defined during contract negotiation.
+
+**API Request to Initiate Transfer:**
+
+```bash
+curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/management/v3/transferprocesses' \
+--header 'Content-Type: application/json' \
+--data '{
+    "@context": [
+        "https://w3id.org/edc/connector/management/v0.0.1"
+    ],
+    "@type": "TransferRequestDto",
+    "connectorId": "<data-publisher-did>",
+    "counterPartyAddress": "https://<data-publisher-domain-name>/api/dsp",
+    "counterPartyId": "<data-publisher-did>",
+    "contractId": "<contract-agreement-id>",
+    "protocol": "dataspace-protocol-http",
+    "transferType": "HttpData-PULL"
+}' | jq
+```
+
+[![Transfer Process Initiation](https://github.com/user-attachments/assets/03644836-dc48-4d58-9124-1790f57b6b62)](https://github.com/user-attachments/assets/03644836-dc48-4d58-9124-1790f57b6b62)
+
+Like contract negotiations, **data transfers are asynchronous processes**, which means their status isn't immediately final. We need to **periodically query their status** to track progress.
+
+Once the API response includes `"state": "STARTED"`, it indicates that the data transfer has begun, and we can proceed to the next step.
+
+When a transfer is initiated, the API returns a **transfer process ID**. Using this ID, we must **fetch the current status** of the transfer process to monitor its progress.
+
+**API Request to Retrieve Data Transfer Process Status by ID:**
+
+```bash
+curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/management/v3/transferprocesses/<contract-negotiation-id>' | jq
+```
+
+[![Transfer Process Status](https://github.com/user-attachments/assets/72b65661-81bd-46de-a43c-8f312885c6f1)](https://github.com/user-attachments/assets/72b65661-81bd-46de-a43c-8f312885c6f1)
+
+**API Request to Retrieve Transfer Process List:**
+
+You can retrieve all data transfer processes that your connector (as a recipient) has initiated by using the following API request:
+
+```bash
+curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/management/v3/transferprocesses/request' \
+--header 'Content-Type: application/json' \
+--data '{
+  "@context": [
+    "https://w3id.org/edc/connector/management/v0.0.1"
+  ],
+  "@type": "QuerySpec"
+}' | jq
+```
+
+⚠️ **Important:**  
+The type of data transfer that we are using here (HttpData-PULL) means that we can fetch data from the publisher connector's public endpoint, as we would query any other REST API. However, an access token is needed to authenticate the request. This access token is provided to the recipient in the form of an EndpointDataReference (EDR). We must thus query the recipient's EDR endpoint to obtain the token.
+
 
