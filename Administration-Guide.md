@@ -37,15 +37,13 @@ For detailed provisioning and administration steps, see [infrastructure/README.m
 
 The [deployment architecture diagram](https://github.com/OAEBUDT/oaebudt-dataspace/blob/develop/docs/PoC-AWS-Deployment-architecture.png) illustrates component deployment on EKS.
 
-- **Dataspace Connector:**  
+- **Connector:**  
   Deploy using the Helm chart in `connector/charts/oaebudt-connector/` for each pilot partner.
 
 - **DID Issuer:**  
   Deploy using the chart in `connector/charts/oaebudt-issuer/`.
 
 For Helm chart structure and deployment process, refer to [connector/README.md](https://github.com/OAEBUDT/oaebudt-dataspace/blob/develop/connector/README.md).
-
----
 
 ## Continuous Integration & Continuous Deployment
 
@@ -74,7 +72,7 @@ Follow these steps to deploy a new connector:
 - Create a new encrypted **Helm values file** in:  
   `connector/charts/oaebudt-connector/values/`
 - Encrypt using [SOPS](https://github.com/getsops/sops?tab=readme-ov-file#encrypting-using-age) with the **Age plugin**.
-- The private Age key is stored in AWS Secrets Manager:  
+- The pair Age key are stored in AWS Secrets Manager:  
   `dev-oaebudt-ds-eks-helm-secret-age-key`
 
 **Encrypt:**
@@ -106,27 +104,11 @@ vault_servers_namespaces = [
 
 Add the new connector namespace to `infrastructure/argocd/applications.tf` to enable automatic deployment.
 
-## EKS Cluster Administration
-
-- Manage connectors using `kubectl` in the EKS cluster.
-- The **sandbox environment** includes two connectors in the `sandbox` namespace:
-  - `publisher`
-  - `recipient`
-
-**Useful commands:**
-```bash
-kubectl get pods -n <namespace>
-kubectl logs <pod-name> -n <namespace>
-kubectl rollout restart deployment <deployment-name> -n <namespace>
-```
-
 
 ## References & Further Reading
 
 - [OAEBUDT Dataspace GitHub Repository](https://github.com/OAEBUDT/oaebudt-dataspace)
 - [MinimumViableDataspace](https://github.com/eclipse-edc/MinimumViableDataspace)
-- [Helm Documentation](https://helm.sh/docs/)
-- [Terraform Documentation](https://developer.hashicorp.com/terraform/docs)
-- [Argo CD Documentation](https://argo-cd.readthedocs.io/en/stable/)
-- [SOPS Documentation](https://github.com/getsops/sops)
+- [Helm-secrets](https://github.com/jkroepke/helm-secrets)
+- [SOPS Documentation](https://github.com/getsops/sops?tab=readme-ov-file#encrypting-using-age)
 
