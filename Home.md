@@ -8,6 +8,12 @@ To begin using OAEBUDT Dataspace, please refer to the comprehensive **[User Guid
 
 👉 [User Guide](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/User-guide)
 
+**Administration**
+
+For detailed information on deployment, configuration, and operations, please refer to the guide linked below. It provides comprehensive instructions and best practices to help you effectively manage the system.
+
+👉 [**Administration Guide**](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Administration-Guide)
+
 **Support**
 
 If you have any questions, issues, or feedback, please use the repository’s issue tracker or contact the maintainers directly.
