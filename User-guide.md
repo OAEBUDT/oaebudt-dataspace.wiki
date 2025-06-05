@@ -237,8 +237,8 @@ In this method, the publisher hosts the report on their own web server and creat
 - A **data address** that points to the hosted file  
   (e.g., [`report.json`](https://report.oaebudt.think-it.io/report.json)).
 
-> **Note:** The data address is shared **only after** a successful contract negotiation.  
-> It is **not visible** during catalog discovery.
+> **Note:** The data address is shared **only after** a successful contract negotiation, i.e. the successful discovery and request for the asset by a data recipient is approved (manually or automatically) by the data provider.  
+> The data endpoint address is **not visible** when a data recipient is viewing the asset discovery catalog.
 
 This approach supports **any file format**, since the recipient accesses the report directly via the provided link.  
 The format doesn’t matter — as long as the report is accessible and readable through the URL.
