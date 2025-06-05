@@ -24,7 +24,7 @@ The repository is organized as follows:
 OAEBUDT Dataspace is designed to be technology-agnostic, supporting multiple implementations.  
 This deployment uses an **Amazon EKS cluster** to host technical components. Worker nodes are placed in private subnets for security.
 
-![EKS Architecture](https://github.com/OAEBUDT/oaebudt-dataspace/blob/main/docs/OAEBUDT%20Infrastructure%20architecture.png)
+![EKS Architecture](https://github.com/user-attachments/assets/96d3959c-8a0d-407a-867c-dc0b6dfb44fd)
 
 **Key Points:**
 - Infrastructure is provisioned using Terraform modules.
@@ -104,6 +104,12 @@ vault_servers_namespaces = [
 
 Add the new connector namespace to `infrastructure/argocd/applications.tf` to enable automatic deployment.
 
+```hcl
+oaebudt_connector_release_names = [
+  // ...existing namespaces...
+  "<new-namespace>"
+  ]
+```
 
 ## References & Further Reading
 
