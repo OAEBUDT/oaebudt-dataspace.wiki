@@ -252,9 +252,9 @@ In this case, the publisher uploads the file directly to the dataspace using an 
 
 ### Metadata Rulebook
 
-The OAeBUDT Interoperable Data Space requires standardized metadata from data publishers when creating an asset that represents a report.
+The OAeBUDT Data Space requires standardized metadata from data publishers when creating an asset that represents a report.
 
-According to the OAeBUDT Participant Rulebook, specific information must be disclosed for each data feed connected to the dataspace. This metadata must be included as key-value pairs in the metadata field of the asset.
+According to Section II Part II of the [OAEBUDT Participant Rulebook](https://doi.org/10.5281/zenodo.11163157), specific information must be disclosed for each data asset connected to the dataspace. This metadata must be included as key-value pairs in the metadata field of the asset.
 
 For full details about required attributes and validation rules, refer to the GitHub issue: 
 [OAeBUDT Dataspace Issue #115](https://github.com/OAEBUDT/oaebudt-dataspace/issues/115)
