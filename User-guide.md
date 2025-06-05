@@ -533,7 +533,7 @@ If the negotiation is successful, the process advances to the **data transfer** 
 
 The following sections will detail each step—**catalog discovery**, **contract negotiation**, and **data transfer**—with example API requests and UI screenshots for clarity.
 
-## Fechting the catalog
+## Fetching the catalog
 
 As described in the [OAeBUDT Dataspace Architecture](https://github.com/OAEBUDT/oaebudt-dataspace/blob/develop/docs/PoC-Proposal-architecture.png), each participant operates their own **federated catalog** inside their contexte.
 
