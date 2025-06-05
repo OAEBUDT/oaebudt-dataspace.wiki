@@ -225,9 +225,9 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 
 ## Asset Creation
 
-After creating a **Partner Group**, the next step is to create the **Asset** that represents the data usage report. This Asset will be published to the dataspace and will be discoverable and accessible by participants defined in the associated Partner Group.
+After creating a **Partner Group**, the next step is to create and define the **Asset** that represents a particular usage report in the dataspace. This Asset will be advertised to the dataspace so its metadata can be discoverable and accessible by participants defined in the associated Partner Group. Designated data recipients included in the Partner Group associated with a given asset will be able to request and/or initiate the transfer of the data behind the asset metadata.
 
-There are two ways to publish a report using the connectors supported by **OAEBUDT** for the scope of the PoC: 
+There are two ways to publish a report using the connectors supported by **OAEBUDT** within the scope of the PoC: 
 
 **Web-Hosted Report :**
 
