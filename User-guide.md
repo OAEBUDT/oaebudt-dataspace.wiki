@@ -51,7 +51,7 @@ After making the token request, you'll receive a JSON response in your terminal.
 
 Here’s an example of what the response might look like:
 
-[![image](https://github.com/user-attachments/assets/98946cc1-a658-4b59-9df1-31c7e6ec39e3)](https://github.com/user-attachments/assets/98946cc1-a658-4b59-9df1-31c7e6ec39e3)
+[![image](https://github.com/user-attachments/assets/f0d477be-2fd8-4778-bf46-2d87acfb31a8)](https://github.com/user-attachments/assets/f0d477be-2fd8-4778-bf46-2d87acfb31a8)
 
 Once you've received the `access_token`, it becomes your key to authenticate any API request made to the connector endpoints. You will need this token to proceed with the next steps in the workflow, such as publishing a report via the connector API.
  
