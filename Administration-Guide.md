@@ -152,7 +152,7 @@ After successfully logging in with your admin credentials:
 5. Disable the **Temporary** option.
 6. Click **Save password** (red button).
 
-## User Access
+**User Access**
 
 The user can now log in using their credentials and interact with the connectors and APIs.
 
