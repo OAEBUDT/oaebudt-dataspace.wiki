@@ -127,6 +127,20 @@ The following information is required to add a new user:
 * First Name
 * Last Name
 
+**How to Add a User in Keycloak**
+
+**Login as Admin**
+
+Login with the admin user at:
+
+```bash
+https://<participant-domain-name>/admin/master/console/#/<participant-name>
+```
+
+> Note: You may see a message stating:
+> "You are logged in as a temporary admin user. To harden security, create a permanent admin account and delete the temporary one."
+> This can be ignored as the admin account is persistent, just not recommended for production use.
+
 **Navigate to the Users Section**
 
 After successfully logging in with your admin credentials:
