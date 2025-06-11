@@ -111,7 +111,7 @@ oaebudt_connector_release_names = [
   ]
 ```
 
-### 3. Identity provision
+## Identity provision
 
 This section describes how to add users to the identity provider component, **Keycloak**.
 
