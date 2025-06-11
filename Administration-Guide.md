@@ -190,11 +190,11 @@ curl -X POST 'https://<your-dataspace-domain-name>/realms/<realm-name>/protocol/
 
 The **Sandbox environment** is an *isolated dataspace* designed to provide a safe and controlled setting for testing and demonstration purposes. It includes two connectors—**Publisher** and **Recipient**—that use the same technology stack as the **OAEBUDT participants' dataspaces** (production environments).
 
-### Purpose
+**Purpose**
 
 This environment allows users to experiment and validate their integrations **before** start using their own connectors in a live setting. It helps ensure compatibility, troubleshoot issues, and build confidence in the OAEBUDT platform.
 
-### Getting Started (Recommended)
+**Getting Started (Recommended)**
 
 * **Create user accounts** for those who will use the Sandbox environment. The Coordinating Office should create a user either on the **Publisher** connector or the **Recipient** connector of the Sandbox environment. Refer to the documentation on provisioning identities for detailed instructions on setting this up.  
 * **Begin testing** in the Sandbox environment with these configured identities, simulating real-world data exchange scenarios.
