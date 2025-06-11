@@ -133,7 +133,7 @@ After successfully logging in with your admin credentials:
 
 1. In the left sidebar, click **Users**.
 
-## Add a New User
+**Add a New User**
 
 1. Click the **Add user** button (blue).
 2. Fill out the following fields:
@@ -143,7 +143,7 @@ After successfully logging in with your admin credentials:
    - Last name
 3. Click **Create**.
 
-## Set the User's Password
+**Set the User's Password**
 
 1. You'll be redirected to the User Details page.
 2. Click on the **Credentials** tab.
@@ -156,14 +156,15 @@ After successfully logging in with your admin credentials:
 
 The user can now log in using their credentials and interact with the connectors and APIs.
 
-`the flooiwng are tghe step to add a user : `
-`* login with the adnin user : https://<your-dataspace-domain-name>/admin/master/console/#/<particpiant-name>`
-`please dont care about the message You are logged in as a temporary admin user. To harden security, create a permanent admin account and delete the temporary one. on top the aadmin accou nt is perrisiiant. but just not for procution use.`
-`* clijck users tab on left side bar`
-`* clokc on add user in blue and fill ou the necesarie informnatoin Username, Email, First name, Last name then clock on create.`
-`wou will be redirect to User details page there lick cdreitils tab to add user passowrd`
-`clokc set password and fill. passeord abd disble Temporary option the clock save and save paawwrs on red`
-`now the user can get iots won accces and strsting interct with the connecotrs api as decfribe is the user guid https://github.com/OAEBUDT/oaebudt-dataspace/wiki/User-guide`
+**Test access** by following the [token retrieval guide](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/User-guide#token-retrieval-using-curl-and-jq), replacing the example credentials with the newly created user's:  
+
+```bash
+curl -X POST https://<your-dataspace-domain>/auth/realms/<realm>/protocol/openid-connect/token \
+  -d "client_id=<client-id>" \
+  -d "username=<new-user-username>" \
+  -d "password=<new-user-password>" \
+  -d "grant_type=password" | jq 
+```
  
 ## References & Further Reading
 
