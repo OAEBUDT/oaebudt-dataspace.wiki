@@ -134,12 +134,12 @@ The following information is required to add a new user:
 Login with the admin user at:
 
 ```bash
-https://<participant-domain-name>/admin/master/console/#/<participant-name>
+https://<participant-domain-name>/admin/master/console/#/<participant-realm>
 ```
 
 > Note: You may see a message stating:
 > "You are logged in as a temporary admin user. To harden security, create a permanent admin account and delete the temporary one."
-> This can be ignored as the admin account is persistent, just not recommended for production use.
+> This message can be safely ignored. The current admin account is stable and functional for configuration purposes.
 
 **Navigate to the Users Section**
 
