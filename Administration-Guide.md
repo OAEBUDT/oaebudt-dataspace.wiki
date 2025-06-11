@@ -111,6 +111,60 @@ oaebudt_connector_release_names = [
   ]
 ```
 
+### 3. Identity provision
+
+This section describes how to add users to the identity provider component, **Keycloak**.
+
+As mentioned in the [User Guide](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/User-guide#authentication-and-token-retrieval), each participant has its own Keycloak instance. To provision additional users, the administrator must access the relevant Keycloak instance using administrative credentials.
+
+**Important:** The Think-it team should share the admin credentials with the coordinating office.
+
+The following information is required to add a new user:
+
+* Username – A unique identifier for the user (used for login)
+* Password – The user's secure login password
+* Email – A valid email address associated with the user
+* First Name
+* Last Name
+
+**Navigate to the Users Section**
+
+After successfully logging in with your admin credentials:
+
+1. In the left sidebar, click **Users**.
+
+## Add a New User
+
+1. Click the **Add user** button (blue).
+2. Fill out the following fields:
+   - Username
+   - Email
+   - First name
+   - Last name
+3. Click **Create**.
+
+## Set the User's Password
+
+1. You'll be redirected to the User Details page.
+2. Click on the **Credentials** tab.
+3. Click **Set password**.
+4. Enter the desired password.
+5. Disable the **Temporary** option.
+6. Click **Save password** (red button).
+
+## User Access
+
+The user can now log in using their credentials and interact with the connectors and APIs.
+
+`the flooiwng are tghe step to add a user : `
+`* login with the adnin user : https://<your-dataspace-domain-name>/admin/master/console/#/<particpiant-name>`
+`please dont care about the message You are logged in as a temporary admin user. To harden security, create a permanent admin account and delete the temporary one. on top the aadmin accou nt is perrisiiant. but just not for procution use.`
+`* clijck users tab on left side bar`
+`* clokc on add user in blue and fill ou the necesarie informnatoin Username, Email, First name, Last name then clock on create.`
+`wou will be redirect to User details page there lick cdreitils tab to add user passowrd`
+`clokc set password and fill. passeord abd disble Temporary option the clock save and save paawwrs on red`
+`now the user can get iots won accces and strsting interct with the connecotrs api as decfribe is the user guid https://github.com/OAEBUDT/oaebudt-dataspace/wiki/User-guide`
+ 
 ## References & Further Reading
 
 - [OAEBUDT Dataspace GitHub Repository](https://github.com/OAEBUDT/oaebudt-dataspace)
