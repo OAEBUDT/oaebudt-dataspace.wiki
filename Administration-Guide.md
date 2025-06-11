@@ -174,12 +174,18 @@ The user can now log in using their credentials and interact with the connectors
 **Test access** by following the [token retrieval guide](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/User-guide#token-retrieval-using-curl-and-jq), replacing the example credentials with the newly created user's:  
 
 ```bash
-curl -X POST https://<your-dataspace-domain>/auth/realms/<realm>/protocol/openid-connect/token \
-  -d "client_id=<client-id>" \
-  -d "username=<new-user-username>" \
-  -d "password=<new-user-password>" \
-  -d "grant_type=password" | jq 
+curl -X POST 'https://<your-dataspace-domain-name>/realms/<realm-name>/protocol/openid-connect/token' \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -d 'grant_type=password' \
+  -d 'client_id=<your-client-id>' \
+  -d 'client_secret=<your-client-secret>' \
+  -d 'username=<your-username>' \
+  -d 'password=<your-password>' | jq
 ```
+> **Important:**
+> The `client_id` and `client_secret` are shared across all participant users.
+> They are linked to the participant realm or instance, not to any specific user.
+
  
 ## References & Further Reading
 
