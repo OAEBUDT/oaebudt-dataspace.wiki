@@ -186,7 +186,24 @@ curl -X POST 'https://<your-dataspace-domain-name>/realms/<realm-name>/protocol/
 > The `client_id` and `client_secret` are shared across all participant users.
 > They are linked to the participant realm or instance, not to any specific user.
 
- 
+## Sandbox Environment
+
+The **Sandbox environment** is an *isolated dataspace* designed to provide a safe and controlled setting for testing and demonstration purposes. It includes two connectors—**Publisher** and **Recipient**—that use the same technology stack as the **OAEBUDT participants' dataspaces** (production environments).
+
+### Purpose
+
+This environment allows users to experiment and validate their integrations **before** start using their own connectors in a live setting. It helps ensure compatibility, troubleshoot issues, and build confidence in the OAEBUDT platform.
+
+### Getting Started (Recommended)
+
+* **Create user accounts** for those who will use the Sandbox environment. The Coordinating Office should create a user either on the **Publisher** connector or the **Recipient** connector of the Sandbox environment. Refer to the documentation on provisioning identities for detailed instructions on setting this up.  
+* **Begin testing** in the Sandbox environment with these configured identities, simulating real-world data exchange scenarios.
+
+You can fully test both **Publisher** and **Recipient** roles and explore the interaction workflows between them.
+
+> **Note:**  
+> Apart from being isolated from production, the Sandbox environment mirrors the exact setup and functionality of a participant’s connector in the OAEBUDT dataspace. This means all instructions in the [User Guide](https://github.com/OAEBUDT/oaebudt-dataspace/wiki) and the Identity Configuration Guide apply equally here.
+
 ## References & Further Reading
 
 - [OAEBUDT Dataspace GitHub Repository](https://github.com/OAEBUDT/oaebudt-dataspace)
