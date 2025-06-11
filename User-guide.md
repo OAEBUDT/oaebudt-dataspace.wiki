@@ -36,7 +36,7 @@ The following example shows how to request a token using [`curl`](https://curl.s
 ```bash
 curl -X POST 'https://<your-dataspace-domain-name>/realms/<realm-name>/protocol/openid-connect/token' \
   -H 'Content-Type: application/x-www-form-urlencoded' \
-  -d vgrant_type=password' \
+  -d 'grant_type=password' \
   -d 'client_id=<your-client-id>' \
   -d 'client_secret=<your-client-secret>' \
   -d 'username=<your-username>' \
