@@ -165,7 +165,7 @@ After successfully logging in with your admin credentials:
 3. Click **Set password**.
 4. Enter the desired password.
 5. Disable the **Temporary** option.
-6. Click **Save password** (red button).
+6. Click **Save password** (blue button then red button).
 
 **User Access**
 
