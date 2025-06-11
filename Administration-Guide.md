@@ -136,6 +136,7 @@ Login with the admin user at:
 ```bash
 https://<participant-domain-name>/admin/master/console/#/<participant-realm>
 ```
+> You need to replace `<participant-domain-name>` and `<participant-realm>` with the appropriate values.
 
 > Note: You may see a message stating:
 > "You are logged in as a temporary admin user. To harden security, create a permanent admin account and delete the temporary one."
