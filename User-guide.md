@@ -34,13 +34,13 @@ In addition, the following configuration details are needed:
 The following example shows how to request a token using [`curl`](https://curl.se/) and [`jq`](https://github.com/jqlang/jq) from the command line:
 
 ```bash
-curl -X POST "https://<your-dataspace-domain-name>/realms/<realm-name>/protocol/openid-connect/token" \
-  -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "grant_type=password" \
-  -d "client_id=<your-client-id>" \
-  -d "client_secret=<your-client-secret>" \
-  -d "username=<your-username>" \
-  -d "password=<your-password>" | jq
+curl -X POST 'https://<your-dataspace-domain-name>/realms/<realm-name>/protocol/openid-connect/token' \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -d vgrant_type=password' \
+  -d 'client_id=<your-client-id>' \
+  -d 'client_secret=<your-client-secret>' \
+  -d 'username=<your-username>' \
+  -d 'password=<your-password>' | jq
 ```
 
 > 💡 This command uses jq to format the JSON response for easier readability. Ensure that jq is installed on your system, or remove the | jq part if it's not available.
