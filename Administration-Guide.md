@@ -192,7 +192,7 @@ The **Sandbox environment** is an *isolated dataspace* designed to provide a saf
 
 **Purpose**
 
-This environment allows users to experiment and validate their integrations **before** start using their own connectors in a live setting. It helps ensure compatibility, troubleshoot issues, and build confidence in the OAEBUDT platform.
+This environment allows users to experiment and validate their integrations **before** start using their own connectors in a live setting. It helps ensure compatibility, troubleshoot issues, and build confidence in the OAEBUDT data space platform.
 
 **Getting Started (Recommended)**
 
