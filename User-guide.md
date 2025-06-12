@@ -846,6 +846,17 @@ curl --location 'https://<data-publisher-domain-name>/api/public' \
 
 [![Fetch the Usage Data Report](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)
 
+# Public Data Dictionary
+
+The [**Public Data Dictionary**](https://github.com/OAEBUDT/oaebudt-dataspace/blob/main/docs/public-data-dictionary.md) provides a detailed reference of key public data elements used within the **OAEBUDT Dataspace**.  
+Each data element entry includes:
+
+- **Purpose**: The intended use or role of the data element  
+- **Visibility**: Who can access or view the data  
+- **Ownership**: The party responsible for maintaining and updating the data  
+
+This documentation ensures transparency, consistency, and proper governance of shared public data across all participants in the OAEBUDT ecosystem.
+
 # Conclusion
 
 This user guide has demonstrated the end-to-end flow of data sharing in the dataspace from both the **publisher's** and **recipient's** perspectives:
