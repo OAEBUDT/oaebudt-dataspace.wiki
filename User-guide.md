@@ -27,7 +27,7 @@ In addition, the following configuration details are needed:
 - **Grant Type** – always set to `password`
 - **Token Endpoint URL** – including the participant’s dataspace domain name
 
-> ℹ️ The Think-it Team is responsible for securely distributing all required credentials and configuration details to each participant.
+> ℹ️ **Note:** All required credentials and configuration details for each participant are provided and mabged by by the Coordinating Office, as documented in the [Public Data Dictionary](https://github.com/OAEBUDT/oaebudt-dataspace/blob/main/docs/public-data-dictionary.md).
 
 ## Token Retrieval Using `curl` and `jq`
 
