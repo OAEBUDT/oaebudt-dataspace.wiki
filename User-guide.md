@@ -6,7 +6,7 @@ The OAEBUDT dataspace enables secure sharing of ebook usage data, referred to as
 * Publishing Reports – How to publish a report and push it into the dataspace.
 * Consumption Reports – How to fetch and request access to a report and retrieve it within the dataspace.
 
-# Authentication and Token Retrieval
+# 1. Authentication and Token Retrieval
 
 The connector APIs are secured using [Keycloak](https://www.keycloak.org/), an identity provider (IdP) that supports standard authentication protocols such as **OAuth 2.0**.
 
@@ -27,9 +27,9 @@ In addition, the following configuration details are needed:
 - **Grant Type** – always set to `password`
 - **Token Endpoint URL** – including the participant’s dataspace domain name
 
-> ℹ️ **Note:** All required credentials and configuration details for each participant are provided and mabged by by the Coordinating Office, as documented in the [Public Data Dictionary](https://github.com/OAEBUDT/oaebudt-dataspace/blob/main/docs/public-data-dictionary.md).
+> ℹ️ The Think-it Team is responsible for securely distributing all required credentials and configuration details to each participant.
 
-## Token Retrieval Using `curl` and `jq`
+## 1.1 Token Retrieval Using `curl` and `jq`
 
 The following example shows how to request a token using [`curl`](https://curl.se/) and [`jq`](https://github.com/jqlang/jq) from the command line:
 
@@ -55,7 +55,7 @@ Here’s an example of what the response might look like:
 
 Once you've received the `access_token`, it becomes your key to authenticate any API request made to the connector endpoints. You will need this token to proceed with the next steps in the workflow, such as publishing a report via the connector API.
  
-## Use Postman Web (UI-Friendly Tool)
+## 1.2. Use Postman Web (UI-Friendly Tool)
 
 If you're not comfortable using the command line or prefer a graphical interface, you can use [Postman](https://www.postman.com/), a user-friendly API client.
 
@@ -85,7 +85,7 @@ You should receive a response similar to what you'd see in the terminal:
 
 [![Token Response](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)
 
-# Report Publishing
+# 2. Report Publishing
 
 This section explains how a participant in the **OAEBUDT dataspace** uses the APIs of their connector to publish a report. It covers the full process—from preparing the report and creating an asset that describes it, to pushing the asset into the dataspace so that it becomes discoverable by other participants through federated catalog queries.
 
@@ -99,7 +99,7 @@ As a result, the asset will only be **discoverable** and the report will be only
 
 > 🔐 This ensures that reports are shared securely and only with authorized participants in the dataspace.
 
-## Partner Groups Management
+## 2.1. Partner Groups Management
 
 In this step, the **Publisher** creates **Partner Groups** to organize participants into logical groups that specify **who can discover and access a report**.
 
@@ -112,7 +112,7 @@ To add participants to a group, each participant must be uniquely identified. Th
 - **DID Format:** `did:web:<participant-domain-name>`
 - **Example:** `did:web:publisher.oaebudt.think-it.io`
 
-### Create Partner Group
+### 2.1.1. Create Partner Group
 
 * Use the following API request to create a new Partner Group. You must provide a group name and a list of participant DIDs.
 
@@ -210,7 +210,7 @@ Using **Postman Web** is highly recommended because it simplifies API requests a
 
 ---
 
-### Retrieve Participant Group
+### 2.1.2. Retrieve Participant Group
 
 You can check the participant groups created with your connector by using the following API request:
 
@@ -223,7 +223,7 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 
 [![Retrieve Participant Group](https://github.com/user-attachments/assets/598e8df9-d7a4-437b-adee-a74b89ab80c0)](https://github.com/user-attachments/assets/598e8df9-d7a4-437b-adee-a74b89ab80c0)
 
-## Asset Creation
+## 2.2. Asset Creation
 
 After creating a **Partner Group**, the next step is to create and define the **Asset** that represents a particular usage report in the dataspace. This Asset will be advertised to the dataspace so its metadata can be discoverable and accessible by participants defined in the associated Partner Group. Designated data recipients included in the Partner Group associated with a given asset will be able to request and/or initiate the transfer of the data behind the asset metadata.
 
@@ -250,7 +250,7 @@ In this case, the publisher uploads the file directly to the dataspace using an 
 
 > Note: For now, **only the JSON format** is supported for this approach.
 
-### Metadata Rulebook
+### 2.2.1. Metadata Rulebook
 
 The OAeBUDT Data Space requires standardized metadata from data publishers when creating an asset that represents a report.
 
@@ -284,7 +284,7 @@ Below is a sample metadata block that conforms to the rulebook:
 ⚠️ Note:
 If your API request includes incorrect or invalid metadata, the API will return an error. These fields are required, but you're free to include additional custom metadata as needed — just ensure it's valid JSON.
 
-### Web-Hosted Report 
+### 2.2.2. Web-Hosted Report 
 
 #### Preparing the Report
 
@@ -449,7 +449,7 @@ The image below shows a successful API request sent to the connector to create a
 
 [![View Asset Example](https://github.com/user-attachments/assets/e90d8322-d09a-4593-8166-350749b7b862)](https://github.com/user-attachments/assets/e90d8322-d09a-4593-8166-350749b7b862)
 
-### File-Based Report
+### 2.2.3. File-Based Report
 
 #### Preparing the Report
 
@@ -519,7 +519,7 @@ If you paste the API request into **Postman**, it becomes much easier to update 
 
 [![Create an Asset](https://github.com/user-attachments/assets/352ea438-236b-4ec8-a8e4-93e24e985d28)](https://github.com/user-attachments/assets/352ea438-236b-4ec8-a8e4-93e24e985d28)
 
-# Report Consumption
+# 3. Report Consumption
 
 Once the **asset has been created and published** into the dataspace, it becomes **discoverable** and **accessible** to recipients who belong to the **Partner Group** defined in the `accessDefinition` field during asset creation.
 
@@ -533,7 +533,7 @@ If the negotiation is successful, the process advances to the **data transfer** 
 
 The following sections will detail each step—**catalog discovery**, **contract negotiation**, and **data transfer**—with example API requests and UI screenshots for clarity.
 
-## Fetching the catalog
+## 3.1. Fetching the catalog
 
 As described in the [OAeBUDT Dataspace Architecture](https://github.com/OAEBUDT/oaebudt-dataspace/blob/develop/docs/PoC-Proposal-architecture.png), each participant operates their own **federated catalog** inside their contexte.
 
@@ -571,7 +571,7 @@ Authentication is handled the same way for both publishers and recipients.
 
 [![Fetch the catalog](https://github.com/user-attachments/assets/6b446bf6-6997-4345-9b5e-ead9f38d4471)](https://github.com/user-attachments/assets/6b446bf6-6997-4345-9b5e-ead9f38d4471)
 
-### Key Components of an Asset in the Federated Catalog
+### 3.1.1. Key Components of an Asset in the Federated Catalog
 
 When discovering an asset via the federated catalog, there are **two important parts** that provide essential information:
 
@@ -623,7 +623,7 @@ When discovering an asset via the federated catalog, there are **two important p
 "dspace:participantId": "did:web:publisher.oaebudt.think-it.io"
 ```
 
-## Contract Negotiation and Agreement
+## 3.2. Contract Negotiation and Agreement
 
 Once a recipient discovers a report asset in the **federated catalog** and selects the report they want to access, they must initiate a **contract negotiation** to formally request access. This negotiation ensures that both the **publisher** and **recipient** agree on the **terms of use**, such as access permissions, before any data transfer takes place.
 
@@ -718,7 +718,7 @@ A successful contract negotiation (`FINALIZED`) returns a `contractAgreementId`,
 
 [![Contract Agreement](https://github.com/user-attachments/assets/3838c05b-66b4-4e65-b72a-27f3e166414b)](https://github.com/user-attachments/assets/3838c05b-66b4-4e65-b72a-27f3e166414b)
 
-## Transfer Process Initiation
+## 3.3. Transfer Process Initiation
 
 Once the **contract negotiation is successfully finalized** and you have retrieved the **contract agreement ID**, you can initiate the **data transfer**.
 
@@ -784,7 +784,7 @@ However, to access the data, we need a special **access token** (like a temporar
 
 To get this token, the recipient must **call their own EDR endpoint** — a special API that gives them the token needed to download the data.
 
-## Retrieve Endpoint Data Reference (EDR)
+## 3.4. Retrieve Endpoint Data Reference (EDR)
 
 This step is required to obtain the **access token** that allows you to retrieve **the usage data report** from the **publisher connector's public endpoint**. This is done in two steps:
 
@@ -792,7 +792,7 @@ This step is required to obtain the **access token** that allows you to retrieve
 
 - **Get the Access Token**: Use the `transferProcessId` from the previous step in the URL path to request the **access token**. This token is needed to authenticate your request to the publisher's public data endpoint.
 
-### Get the Endpoint Data Reference
+### 3.4.1. Get the Endpoint Data Reference
 
 This is done by sending a **request to an API that returns all Endpoint Data References (EDRs)** currently held by your connector — similar to a cache.
 
@@ -813,7 +813,7 @@ curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/manag
 
 From the response, you can find the specific EDR related to your transfer by matching the `@id` with the `transferProcessId` you received when the transfer was initiated. The response will also include other important information, such as the asset ID, the publisher (provider) ID, the contract agreement ID, and the contract negotiation ID.
 
-### Get access token for EDR
+### 3.4.2. Get access token for EDR
 
 After retrieving the `transferProcessId` from the EDR, you can use it to request the **access token**. This token allows you to fetch the **usage data report** from the **publisher connector's public endpoint**.
 
@@ -827,7 +827,7 @@ curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/manag
 
 [![Get Access Token](https://github.com/user-attachments/assets/7062e9ba-32d0-498c-8e2f-7fc20f272739)](https://github.com/user-attachments/assets/7062e9ba-32d0-498c-8e2f-7fc20f272739)
 
-## Fetch the Usage Data Report
+## 3.5. Fetch the Usage Data Report
 Now that the **access token** has been successfully retrieved, you can use it to access the **usage data report**.
 
 This is done by sending a request directly to the **publisher's connector**, specifically pulling the report from its **public endpoint**. This is possible because the data transfer method used is **HttpData-PULL**, which allows the recipient to retrieve the data on demand.
@@ -846,18 +846,7 @@ curl --location 'https://<data-publisher-domain-name>/api/public' \
 
 [![Fetch the Usage Data Report](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)](https://github.com/user-attachments/assets/377982ae-f951-45f9-8da0-bba2ecdf1f44)
 
-# Public Data Dictionary
-
-The [**Public Data Dictionary**](https://github.com/OAEBUDT/oaebudt-dataspace/blob/main/docs/public-data-dictionary.md) provides a detailed reference of key public data elements used within the **OAEBUDT Dataspace**.  
-Each data element entry includes:
-
-- **Purpose**: The intended use or role of the data element  
-- **Visibility**: Who can access or view the data  
-- **Ownership**: The party responsible for maintaining and updating the data  
-
-This documentation ensures transparency, consistency, and proper governance of shared public data across all participants in the OAEBUDT ecosystem.
-
-# Conclusion
+# 4. Conclusion
 
 This user guide has demonstrated the end-to-end flow of data sharing in the dataspace from both the **publisher's** and **recipient's** perspectives:
 * **How to authenticate and obtain an API access token** to interact securely with your connector.
