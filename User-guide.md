@@ -112,6 +112,8 @@ To add participants to a group, each participant must be uniquely identified. Th
 - **DID Format:** `did:web:<participant-domain-name>`
 - **Example:** `did:web:publisher.oaebudt.think-it.io`
 
+DID's of each participants is shared by the coordinating office.
+
 ### 2.1.1. Create Partner Group
 
 * Use the following API request to create a new Partner Group. You must provide a group name and a list of participant DIDs.
