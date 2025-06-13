@@ -1,1 +1,1 @@
-This page has moved to [New Page](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Data-spaces-participants-User-Guide).
+This page has moved to [[Data spaces participants User Guide](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Data-spaces-participants-User-Guide)](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Data-spaces-participants-User-Guide).
