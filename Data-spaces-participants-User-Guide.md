@@ -93,19 +93,19 @@ The connector APIs follow the architecture and protocols defined by the [Eclipse
 
 Before publishing any report, the data provider (publisher) must define **who is allowed to discover the asset and access the report**. 
 
-This is achieved by setting up **Partner Groups**—groups of participants. When the asset representing the report is created, it is linked to a specific Partner Group via an **Access Definition**.
+This is achieved by setting up **Participant Groups**—groups of participants. When the asset representing the report is created, it is linked to a specific Participant Group via an **Access Definition**.
 
-As a result, the asset will only be **discoverable** and the report will be only **accessible** to the participants included in the associated Partner Group. All others will be restricted from seeing or accessing the report.
+As a result, the asset will only be **discoverable** and the report will be only **accessible** to the participants included in the associated Participant Group. All others will be restricted from seeing or accessing the report.
 
 > 🔐 This ensures that reports are shared securely and only with authorized participants in the dataspace.
 
-## 2.1. Partner Groups Management
+## 2.1. Participant Groups Management
 
-In this step, the **Publisher** creates **Partner Groups** to organize participants into logical groups that specify **who can discover and access a report**.
+In this step, the **Publisher** creates **Participant Groups** to organize participants into logical groups that specify **who can discover and access a report**.
 
 > **Note:** This step can be performed *at any time* — even before the report is prepared — as it focuses solely on configuring access control.
 
-Each Partner Group consists of one or more participants. When a report asset is published, the publisher assigns the relevant Partner Group to define **which participants can discover and request access** to that report.
+Each Participant Group consists of one or more participants. When a report asset is published, the publisher assigns the relevant Participant Group to define **which participants can discover and request access** to that report.
 
 To add participants to a group, each participant must be uniquely identified. The OAEBUDT Dataspace currently uses **Web Decentralized Identifiers (DIDs)** for this purpose.
 
@@ -114,9 +114,9 @@ To add participants to a group, each participant must be uniquely identified. Th
 
 DID's of each participants is shared by the coordinating office.
 
-### 2.1.1. Create Partner Group
+### 2.1.1. Create Participant Group
 
-* Use the following API request to create a new Partner Group. You must provide a group name and a list of participant DIDs.
+* Use the following API request to create a new Participant Group. You must provide a group name and a list of participant DIDs.
 
 ```bash
 curl --location 'https://<your-dataspace-domain-name>/api/web/participant/group' \
@@ -167,10 +167,10 @@ This behavior is similar to **appending items to a list** — each API call adds
 
 > The system currently **does not support**:
 > - Removing participants from an existing group  
-> - Deleting a Partner Group once created
+> - Deleting a Participant Group once created
 
 **Recommendation:**  
-If you need to update the list of participants, the best practice is to **create a new Partner Group** with the correct set of participants.
+If you need to update the list of participants, the best practice is to **create a new Participant Group** with the correct set of participants.
 
 ### Use Postman Web and Add Your Authentication Token to the Request
 
@@ -227,7 +227,7 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 
 ## 2.2. Asset Creation
 
-After creating a **Partner Group**, the next step is to create and define the **Asset** that represents a particular usage report in the dataspace. This Asset will be advertised to the dataspace so its metadata can be discoverable and accessible by participants defined in the associated Partner Group. Designated data recipients included in the Partner Group associated with a given asset will be able to request and/or initiate the transfer of the data behind the asset metadata.
+After creating a **Participant Group**, the next step is to create and define the **Asset** that represents a particular usage report in the dataspace. This Asset will be advertised to the dataspace so its metadata can be discoverable and accessible by participants defined in the associated Participant Group. Designated data recipients included in the Participant Group associated with a given asset will be able to request and/or initiate the transfer of the data behind the asset metadata.
 
 There are two ways to publish a report using the connectors supported by **OAEBUDT** within the scope of the PoC: 
 
@@ -305,12 +305,12 @@ As long as the report can be accessed through the link above (or a similar one),
 
 Now that the report is already **prepared and hosted online**, the next step is to **create an Asset** that represents this report within the dataspace.
 
-This Asset will include metadata and a reference (i.e., the **web link**) to the hosted report. Once created, it will be **published to the dataspace** and become **discoverable** by participants based on the assigned Partner Group.
+This Asset will include metadata and a reference (i.e., the **web link**) to the hosted report. Once created, it will be **published to the dataspace** and become **discoverable** by participants based on the assigned Participant Group.
 
 Creating the asset allows the dataspace to understand:
 - What the report is about (via metadata),
 - Where the report can be accessed (data address),
-- Who is allowed to discover and request it (via the associated Partner Group).
+- Who is allowed to discover and request it (via the associated Participant Group).
 
 **Required Fields**
 
@@ -319,7 +319,7 @@ Creating the asset allows the dataspace to understand:
 | `title`          | String  | Descriptive title for the report                                            |
 | `metadata`       | Object  | Additional report informatin  |
 | `reportType`     | String  | Report category – currently supports `"ITEM_REPORT"` or `"TITLE_REPORT"`    |
-| `accessDefinition` | String  | Name of the Partner Group allowed to access the report. Must start with `"allow-"`, e.g. `"allow-group-1"` |
+| `accessDefinition` | String  | Name of the Participant Group allowed to access the report. Must start with `"allow-"`, e.g. `"allow-group-1"` |
 | `url`            | String  | Public web link to the hosted report                                        |
 | `method`         | String  | HTTP method to access the report (usually `"GET"`)                          |
 | `headers`        | Object  | Custom headers for accessing the report (can be empty, but the field is required) |
@@ -464,9 +464,9 @@ To use the **file-based report** method, you only need a **usage report file in 
 #### Create the asset
 
 Creating an asset from a **file-based report** is slightly different from the web-hosted version.  
-Instead of sending raw JSON in the body, this method uses `multipart/form-data` to upload the file and associated metadata and other information** that describes the report (such as its **title**, **report type**, and **partner group**).
+Instead of sending raw JSON in the body, this method uses `multipart/form-data` to upload the file and associated metadata and other information** that describes the report (such as its **title**, **report type**, and **participant group**).
 
-Once created, the asset is published to the dataspace and becomes discoverable by participants based on the assigned **Partner Group**.
+Once created, the asset is published to the dataspace and becomes discoverable by participants based on the assigned **Participant Group**.
 
 **Required Fields**
 
@@ -476,7 +476,7 @@ Once created, the asset is published to the dataspace and becomes discoverable b
 | `title`           | String | Descriptive title for the report                                            |
 | `metadata`        | Object | Additional report information                                               |
 | `reportType`      | String | Report category – supports `"ITEM_REPORT"` or `"TITLE_REPORT"`              |
-| `accessDefinition` | String  | Name of the Partner Group allowed to access the report. Must start with `"allow-"`, e.g. `"allow-group-1"` |
+| `accessDefinition` | String  | Name of the Participant Group allowed to access the report. Must start with `"allow-"`, e.g. `"allow-group-1"` |
 
 **Optional Fields**
 - Apart from the required metadata according to the OAeBUDT Participant Rulebook, you are free to add any other information about your asset.
@@ -523,7 +523,7 @@ If you paste the API request into **Postman**, it becomes much easier to update 
 
 # 3. Report Consumption
 
-Once the **asset has been created and published** into the dataspace, it becomes **discoverable** and **accessible** to recipients who belong to the **Partner Group** defined in the `accessDefinition` field during asset creation.
+Once the **asset has been created and published** into the dataspace, it becomes **discoverable** and **accessible** to recipients who belong to the **Participant Group** defined in the `accessDefinition` field during asset creation.
 
 This asset represents the **usage data report**, and access to it follows the standardized **data sharing principles** defined by the **Eclipse Dataspace Components (EDC)** framework.
 
@@ -651,7 +651,7 @@ curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/manag
       "constraint": {
         "leftOperand": "TrustedGroup",
         "operator": "eq",
-        "rightOperand": "<partner-group>"
+        "rightOperand": "<participant-group>"
       }
     },
     "prohibition": [],
@@ -668,7 +668,7 @@ curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/manag
 |------------------------------|---------------------------------------------------------------------------|----------------------------------------|----------------------------------------|
 | `<data-publisher-did>`       | Decentralized identifier (DID) of the data publisher                       | `did:web:publisher.oaebudt.think-it.io`| Catalog response (`dspace:participantId`) |
 | `<asset-policy-id>`          | Policy ID governing the asset                                              | `YWxsb3ctZ3JvdXAtMS1...`               | Catalog → `odrl:hasPolicy → @id`       |
-| `<partner-group>`            | The partner group name authorized to access the asset                              | `group-1`                              | Catalog → `odrl:permission → rightOperand` |
+| `<participant-group>`            | The participant group name authorized to access the asset                              | `group-1`                              | Catalog → `odrl:permission → rightOperand` |
 | `<asset-id>`                 | Unique identifier of the asset                                             | `ITEM_REPORT`                          | Catalog → `dcat:dataset → @id`         |
 
 [![Initiate Contract Negotiation](https://github.com/user-attachments/assets/e682b8b6-8689-47ee-8f95-44c62adaa344)](https://github.com/user-attachments/assets/e682b8b6-8689-47ee-8f95-44c62adaa344)
@@ -706,7 +706,7 @@ curl --location 'https://<your-participant-domain-name-as-a-recipient>/api/manag
 The negotiation process goes through several possible statuses:
 
 - **`REQUESTED`**:  
-  The contract request has been submitted and is being validated by the publisher’s connector. At this stage, the publisher’s connector checks if the recipient meets the conditions defined in the asset’s plolcy such as `accessDefinition` (e.g., belongs to the required partner group). 
+  The contract request has been submitted and is being validated by the publisher’s connector. At this stage, the publisher’s connector checks if the recipient meets the conditions defined in the asset’s plolcy such as `accessDefinition` (e.g., belongs to the required participant group). 
 
 - **`FINALIZED`**:  
   The negotiation was successful. Both parties agreed on the contract, and the terms of access are fully satisfied according to the asset's policy.
@@ -852,7 +852,7 @@ curl --location 'https://<data-publisher-domain-name>/api/public' \
 
 This user guide has demonstrated the end-to-end flow of data sharing in the dataspace from both the **publisher's** and **recipient's** perspectives:
 * **How to authenticate and obtain an API access token** to interact securely with your connector.
-* How a **publisher** creates and publishes an asset representing a data usage report with access policies that specify which partner groups are authorized to access the data.
+* How a **publisher** creates and publishes an asset representing a data usage report with access policies that specify which participant groups are authorized to access the data.
 * How a **recipient** discovers assets in the federated catalog and evaluates metadata to decide which report to request.
 * How the recipient initiates a **contract negotiation** to request access based on the publisher's defined policies.
 * Upon successful negotiation, how the **data transfer** process is initiated, allowing the recipient to securely pull the report data directly from the publisher's public endpoint.
