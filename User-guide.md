@@ -29,7 +29,7 @@ In addition, the following configuration details are needed:
 
 > ℹ️ The Think-it Team is responsible for securely distributing all required credentials and configuration details to each participant.
 
-## 1.1 Token Retrieval Using `curl` and `jq`
+## 1.1. Token Retrieval Using `curl` and `jq`
 
 The following example shows how to request a token using [`curl`](https://curl.se/) and [`jq`](https://github.com/jqlang/jq) from the command line:
 
