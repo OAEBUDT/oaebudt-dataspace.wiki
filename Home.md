@@ -6,7 +6,7 @@ This repository includes all essential components such as the [EDC connector](ht
 
 To begin using OAEBUDT Dataspace, please refer to the comprehensive **[User Guide](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/User-guide)**. The guide explains how different participants can exchange data within the dataspace — from publishing data usage reports on the publisher side to consuming these reports on the recipient side. It also provides detailed explanations of core concepts and advanced instructions for using the API requests.
 
-👉 [[Data spaces participants User Guide](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Data-spaces-participants-User-Guide)](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Data-spaces-participants-User-Guide)
+👉 [[Data spaces participants User Guide]](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Data-spaces-participants-User-Guide)](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Data-spaces-participants-User-Guide)
 
 **Administration**
 
