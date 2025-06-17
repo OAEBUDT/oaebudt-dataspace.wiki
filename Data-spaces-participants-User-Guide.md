@@ -546,6 +546,9 @@ The following sections will detail each step—**catalog discovery**, **contract
 
 ## 3.1. Fetching the catalog
 
+> [!INFO]
+> You would need to generate a token from item 1 to interact with this API
+
 As described in the [OAeBUDT Dataspace Architecture](https://github.com/OAEBUDT/oaebudt-dataspace/blob/develop/docs/PoC-Proposal-architecture.png), each participant operates their own **federated catalog** inside their contexte.
 
 The federated catalog is responsible for **crawling other connectors** and **caching the assets available** within the dataspace. This decentralized approach ensures that the federated catalog always holds an up-to-date cache of all assets shared within the dataspace. By default, the catalog refreshes approximately every **5 seconds** to update its cached information.
