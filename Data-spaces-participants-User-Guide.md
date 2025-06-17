@@ -10,8 +10,8 @@ The OAEBUDT dataspace enables secure sharing of ebook usage data, referred to as
 > The User Guide doesn't include how to provision identity. It's the task of the coordinating office. It is part of the [Administration documentation](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Administration-Guide)
 
 
-> [!INFO]
-> You can get a quick info to DataSpaces in [this link](https://internationaldataspaces.org/why/data-spaces/)
+> [!TIP]
+> You can get a quick introduction to DataSpaces in [this link](https://internationaldataspaces.org/why/data-spaces/)
 
 
 
