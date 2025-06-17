@@ -546,8 +546,8 @@ The following sections will detail each step—**catalog discovery**, **contract
 
 ## 3.1. Fetching the catalog
 
-> [!INFO]
-> You would need to generate a token from item 1 to interact with this API
+> [!NOTE]
+> You would need to generate a token to use this. See how [ in step 1](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Data-spaces-participants-User-Guide#1-authentication-and-token-retrieval)
 
 As described in the [OAeBUDT Dataspace Architecture](https://github.com/OAEBUDT/oaebudt-dataspace/blob/develop/docs/PoC-Proposal-architecture.png), each participant operates their own **federated catalog** inside their contexte.
 
