@@ -6,6 +6,10 @@ The OAEBUDT dataspace enables secure sharing of ebook usage data, referred to as
 * Publishing Reports – How to publish a report and push it into the dataspace.
 * Consumption Reports – How to fetch and request access to a report and retrieve it within the dataspace.
 
+
+> [!NOTE]
+> The User Guide doesn't include how to provision identity. It's the task of the coordinating office. It is part of the administration documentation
+
 # 1. Authentication and Token Retrieval
 
 The connector APIs are secured using [Keycloak](https://www.keycloak.org/), an identity provider (IdP) that supports standard authentication protocols such as **OAuth 2.0**.
