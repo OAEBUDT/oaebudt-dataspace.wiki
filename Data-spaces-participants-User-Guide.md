@@ -856,3 +856,22 @@ This user guide has demonstrated the end-to-end flow of data sharing in the data
 * How a **recipient** discovers assets in the federated catalog and evaluates metadata to decide which report to request.
 * How the recipient initiates a **contract negotiation** to request access based on the publisher's defined policies.
 * Upon successful negotiation, how the **data transfer** process is initiated, allowing the recipient to securely pull the report data directly from the publisher's public endpoint.
+
+
+5. References
+
+International Data Space Association ([IDSA](https://internationaldataspaces.org/)) [where Think-it is an Architectural Committee Member]
+- [What are Data Spaces?](https://internationaldataspaces.org/why/data-spaces/)
+- [What we mean with data sovereignty?](https://internationaldataspaces.org/why/data-sovereignty/)
+- [Most Important Documents](https://internationaldataspaces.org/publications/most-important-documents/)
+Data Space Support Center ([DSSC](https://dssc.eu/)) [whom we are in close contact with and support]
+- [Data Spaces Blueprint 2.0](https://dssc.eu/space/BVE2/1071251457/Data+Spaces+Blueprint+v2.0+-+Home)
+- Eclipse Dataspace Components ([EDC](https://github.com/orgs/eclipse-edc/repositories)) [where we are the biggest contributor to the open source project]
+   - Leading Protocols - Dataspace Protocol (DSP) and Decentralized Claims Protocol (DCP) [Think-it leading contributor]
+Catena-X Automotive Network ([Catena-X](https://catena-x.net/)) - [where Think-it has been long-standing member and Architecture Committee Contributor]
+- Mobility Data Space ([MDS](https://mobility-dataspace.eu/)) [where Think-it is the leading technical partner]
+   - [MDS Wiki](https://github.com/Mobility-Data-Space/mobility-data-space/wiki)
+- [AWS & Think-it: Setting up an MVDS](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-building-data-spaces/introduction.html) - Technical Pattern
+being updated right now, under this [link](https://github.com/Think-iT-Labs/aws-patterns-edc)
+- [AWS & Think-it: Building data spaces for sustainablity use cases (story telling)](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-building-data-spaces/introduction.html)
+
