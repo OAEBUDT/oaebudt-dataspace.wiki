@@ -858,7 +858,7 @@ This user guide has demonstrated the end-to-end flow of data sharing in the data
 * Upon successful negotiation, how the **data transfer** process is initiated, allowing the recipient to securely pull the report data directly from the publisher's public endpoint.
 
 
-5. References
+# 5. Further References
 
 International Data Space Association ([IDSA](https://internationaldataspaces.org/)) [where Think-it is an Architectural Committee Member]
 - [What are Data Spaces?](https://internationaldataspaces.org/why/data-spaces/)
