@@ -7,7 +7,7 @@ The OAEBUDT dataspace enables secure sharing of ebook usage data, referred to as
 * Consumption Reports – How to fetch and request access to a report and retrieve it within the dataspace.
 
 > [!NOTE]
-> The User Guide doesn't include how to provision identity. It's the task of the coordinating office. It is part of the administration documentation
+> The User Guide doesn't include how to provision identity. It's the task of the coordinating office. It is part of the [Administration documentation](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Administration-Guide)
 
 
 > [!INFO]
