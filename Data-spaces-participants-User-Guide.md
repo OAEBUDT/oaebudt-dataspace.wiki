@@ -13,6 +13,21 @@ The OAEBUDT dataspace enables secure sharing of ebook usage data, referred to as
 > [!TIP]
 > You can get a quick introduction to DataSpaces in [this link](https://internationaldataspaces.org/why/data-spaces/)
 
+
+> [!TIP]
+> All through this document we use angle bracket `<value>` to show things that you need to replace using a value from your configuration. For example if you see `<username>` you are expected to replace the everthing(including the angle brackets with your username. 
+> If your username was "JohnDough" and you see something like
+ ```
+ {
+   "username": "<username>"
+}
+```
+The you are expected to change 
+```
+{ "username": "JohnDough"}
+```
+
+
 ## Participant, Connector, DID, and Participant Groups in OAEBUDT Dataspace
 
 In the **OAEBUDT Dataspace**, each **Participant** (an organization or institution) is uniquely associated with **one EDC Connector**. This is a strict **one-to-one relationship**:
