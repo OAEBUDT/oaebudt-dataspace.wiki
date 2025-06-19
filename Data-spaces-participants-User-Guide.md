@@ -24,7 +24,7 @@ In the **OAEBUDT Dataspace**, each **Participant** (an organization or instituti
 
 A **DID (Decentralized Identifier)** represents the identity of a Participant. Since the connector belongs to only one participant, the DID also **implicitly identifies the connector** in this context.
 
-A Participant Group is a logical grouping of participants, specifically a collection of their DIDs. Given the one-to-one mapping, a Participant Group effectively represents a collection of EDC Connectors belonging to different participants. These groups are created by data publishers to define specific audiences for their reports.
+A **Participant Group** is a logical grouping of participants, specifically a collection of their DIDs. Given the one-to-one mapping, a Participant Group effectively represents a collection of EDC Connectors belonging to different participants. These groups are created by data publishers to define specific audiences for their reports.
 
 # 1. Authentication and Token Retrieval
 
