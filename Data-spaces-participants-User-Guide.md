@@ -599,7 +599,7 @@ The following sections will detail each step—**catalog discovery**, **contract
 ## 3.1. Fetching the catalog
 
 > [!NOTE]
-> **⚠️ Authentication Required** You would need to generate a token to use this. See how [ in step 1](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Data-spaces-participants-User-Guide#1-authentication-and-token-retrieval)
+> ⚠️ **Important:** Authentication is required to complete this. See how it to do it  [in step 1](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Data-spaces-participants-User-Guide#1-authentication-and-token-retrieval)
 
 As described in the [OAeBUDT Dataspace Architecture](https://github.com/OAEBUDT/oaebudt-dataspace/blob/develop/docs/PoC-Proposal-architecture.png), each participant operates their own **federated catalog** inside their contexte.
 
