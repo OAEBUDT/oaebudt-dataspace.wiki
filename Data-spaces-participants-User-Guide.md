@@ -261,7 +261,7 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 
 [![Retrieve Participant Group](https://github.com/user-attachments/assets/598e8df9-d7a4-437b-adee-a74b89ab80c0)](https://github.com/user-attachments/assets/598e8df9-d7a4-437b-adee-a74b89ab80c0)
 
-## Clarification: Granular Access within Participant Groups
+#### Granular Access within Participant Groups
 
 It is important to clarify that **inclusion in a Participant Group does _not_ grant universal access** to all data flowing through a particular data publisher's connector. Instead, access is **granular and asset-specific**.
 
