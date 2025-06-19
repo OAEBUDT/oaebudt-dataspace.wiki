@@ -906,8 +906,14 @@ This user guide has demonstrated the end-to-end flow of data sharing in the data
 * How the recipient initiates a **contract negotiation** to request access based on the publisher's defined policies.
 * Upon successful negotiation, how the **data transfer** process is initiated, allowing the recipient to securely pull the report data directly from the publisher's public endpoint.
 
+# 5. Notes about EDC Pull
 
-# 5. Further References
+The current implementation of the app uses a Data Pull to retrieve the data from the connector. 
+However, another option is to do a Data Push such that the Provider. 
+
+You can learn more about [this here](https://eclipse-edc.github.io/documentation/for-adopters/control-plane/#consumer-pull-and-provider-push-transfers)
+
+# 6. Further References
 
 International Data Space Association ([IDSA](https://internationaldataspaces.org/)) [where Think-it is an Architectural Committee Member]
 - [What are Data Spaces?](https://internationaldataspaces.org/why/data-spaces/)
