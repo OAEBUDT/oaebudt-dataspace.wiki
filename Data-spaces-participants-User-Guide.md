@@ -261,6 +261,16 @@ curl --location 'https://<your-participant-domain-name>/api/web/participant/grou
 
 [![Retrieve Participant Group](https://github.com/user-attachments/assets/598e8df9-d7a4-437b-adee-a74b89ab80c0)](https://github.com/user-attachments/assets/598e8df9-d7a4-437b-adee-a74b89ab80c0)
 
+## Clarification: Granular Access within Participant Groups
+
+It is important to clarify that **inclusion in a Participant Group does _not_ grant universal access** to all data flowing through a particular data publisher's connector. Instead, access is **granular and asset-specific**.
+
+A data publisher's connector can publish numerous **Assets** (reports), each governed by its own distinct access policy. These policies reference specific Participant Groups.
+
+Therefore, a participant whose DID is part of a given Participant Group will only gain access to the **specific Assets** whose policies explicitly permit that group.
+
+This design ensures that data publishers retain **precise control** over who accesses which particular pieces of data, enabling fine-grained management of data sharing relationships within the OAEBUDT Dataspace.
+
 ## 2.2. Asset Creation
 
 After creating a **Participant Group**, the next step is to create and define the **Asset** that represents a particular usage report in the dataspace. This Asset will be advertised to the dataspace so its metadata can be discoverable and accessible by participants defined in the associated Participant Group. Designated data recipients included in the Participant Group associated with a given asset will be able to request and/or initiate the transfer of the data behind the asset metadata.
