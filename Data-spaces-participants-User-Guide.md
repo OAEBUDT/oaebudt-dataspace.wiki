@@ -13,7 +13,18 @@ The OAEBUDT dataspace enables secure sharing of ebook usage data, referred to as
 > [!TIP]
 > You can get a quick introduction to DataSpaces in [this link](https://internationaldataspaces.org/why/data-spaces/)
 
+## Participant, Connector, DID, and Participant Groups in OAEBUDT Dataspace
 
+In the **OAEBUDT Dataspace**, each **Participant** (an organization or institution) is uniquely associated with **one EDC Connector**. This is a strict **one-to-one relationship**:
+
+- **One Participant → One Connector**  
+- **One Connector → One Participant**
+
+> ⚠️ **Note:** While **EDC (Eclipse Dataspace Connector)** allows organizations to have multiple connectors (e.g., for different departments), The **OAEBUDT Dataspace** is designed to restrict each organization to **one connector only**.
+
+A **DID (Decentralized Identifier)** represents the identity of a Participant. Since the connector belongs to only one participant, the DID also **implicitly identifies the connector** in this context.
+
+A Participant Group is a logical grouping of participants, specifically a collection of their DIDs. Given the one-to-one mapping, a Participant Group effectively represents a collection of EDC Connectors belonging to different participants. These groups are created by data publishers to define specific audiences for their reports.
 
 # 1. Authentication and Token Retrieval
 
