@@ -134,6 +134,22 @@ To add participants to a group, each participant must be uniquely identified. Th
 
 DID's of each participants is shared by the coordinating office.
 
+A participant group includes multiple DIDs, and each DID points to a single connector.
+
+**Practical Scenarios**
+
+**Case 1: One Report, Two Organizations**
+You are a data publisher who wants to share the same COUNTER report with two organizations:
+* Create one Participant Group containing the DIDs of both organizations.
+* Publish your offer (e.g., COUNTER report) and assign it to that Participant Group.
+* You use your single connector for this.
+
+**Case 2: Five Different Reports to Five Different Organizations**
+You want to send different reports to different organizations:
+* Create five separate Participant Groups, each with one DID.
+* Each offer is targeted to one specific group.
+* Again, you use your single connector to publish all five offers.
+
 ### 2.1.1. Create Participant Group
 
 * Use the following API request to create a new Participant Group. You must provide a group name and a list of participant DIDs.
