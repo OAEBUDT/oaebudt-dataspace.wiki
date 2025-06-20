@@ -312,9 +312,12 @@ Alternatively, the report can be provided as a file rather than being hosted onl
 In this case, the publisher uploads the file directly to the dataspace using an API call.
 
 > [!NOTE]
-> The uploaded file is stored in a **protected database** that is part of the participant’s connector stack (also referred to as the participant context). Each participant has its own dedicated database instance. When a file-based report is uploaded, it is stored securely within that instance. This infrastructure is hosted on AWS and managed by the Coordinating Office, who is responsible for the shared environment setup and maintenance.
->
-> For the purpose of this POC, the SLA governing the data is applicable, since the uploaded file is stored within managed infrastructure under participant-specific isolation. The file is not referenced via a local path (e.g., desktop location); rather, it is directly uploaded and stored in the participant’s internal database. The dataspace connector accesses the file from this **controlled storage**, ensuring that governance, access control, and compliance requirements defined by the SLA are respected.
+> The uploaded file is stored in a protected database that is part of the participant’s connector stack (also referred to as the participant context). Each participant has its own dedicated database instance. Once a file-based report is uploaded, it is securely stored within that instance.
+> This infrastructure is hosted on AWS and managed by the Coordinating Office, which is responsible for the setup and maintenance of the shared environment.
+> 
+> For the purposes of this POC, the effective SLA is that the file remains within the participant’s context and is not accessible to any other participants. However, it is accessible to the infrastructure team maintaining the POC environment, who operate the shared AWS platform.
+> 
+> The file is not referenced via a local path (e.g., desktop location); instead, it is directly uploaded and stored in the participant’s internal database. The dataspace connector retrieves the file from this controlled and isolated storage, ensuring appropriate handling in line with access control and data governance expectations for the POC.
 
 > Note: For now, **only the JSON format** is supported for this approach.
 
