@@ -313,8 +313,8 @@ In this case, the publisher uploads the file directly to the dataspace using an 
 
 > [!NOTE]
 > The uploaded file is stored in a **protected database** that is part of the participant’s connector stack (also referred to as the participant context). Each participant has its own dedicated database instance. When a file-based report is uploaded, it is stored securely within that instance. This infrastructure is hosted on AWS and managed by the Coordinating Office, who is responsible for the shared environment setup and maintenance.
-
-> For the purpose of this POC, the SLA governing the data is applicable, since the uploaded file is stored within managed infrastructure under participant-specific isolation. The file is not referenced via a local path (e.g., desktop location); rather, it is directly uploaded and stored in the participant’s internal database. The dataspace connector accesses the file from this controlled storage, ensuring that governance, access control, and compliance requirements defined by the SLA are respected.
+>
+> For the purpose of this POC, the SLA governing the data is applicable, since the uploaded file is stored within managed infrastructure under participant-specific isolation. The file is not referenced via a local path (e.g., desktop location); rather, it is directly uploaded and stored in the participant’s internal database. The dataspace connector accesses the file from this **controlled storage**, ensuring that governance, access control, and compliance requirements defined by the SLA are respected.
 
 > Note: For now, **only the JSON format** is supported for this approach.
 
