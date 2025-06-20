@@ -7,8 +7,9 @@ The OAEBUDT dataspace enables secure sharing of ebook usage data, referred to as
 * Consumption Reports – How to fetch and request access to a report and retrieve it within the dataspace.
 
 > [!NOTE]
-> The User Guide doesn't include how to provision identity. It's the task of the coordinating office. It is part of the [Administration documentation](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Administration-Guide)
+> The uploaded file is stored in a **protected database** that is part of the participant’s connector stack (also referred to as the participant context). Each participant has its own dedicated database instance. When a file-based report is uploaded, it is stored securely within that instance. This infrastructure is hosted on AWS and managed by the Coordinating Office, who is responsible for the shared environment setup and maintenance.
 
+> For the purpose of this POC, the SLA governing the data is applicable, since the uploaded file is stored within managed infrastructure under participant-specific isolation. The file is not referenced via a local path (e.g., desktop location); rather, it is directly uploaded and stored in the participant’s internal database. The dataspace connector accesses the file from this controlled storage, ensuring that governance, access control, and compliance requirements defined by the SLA are respected.
 
 > [!TIP]
 > You can get a quick introduction to DataSpaces in [this link](https://internationaldataspaces.org/why/data-spaces/)
