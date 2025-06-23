@@ -592,6 +592,12 @@ If you paste the API request into **Postman**, it becomes much easier to update 
 
 # 3. Report Consumption
 
+
+Sections 
+- [3.1 Fetching Catalog ](#31-fetching-the-catalog)
+- [3.2. Contract Negotiation and Agreement](#32-contract-negotiation-and-agreement)
+- [3.3. Transfer Process Initiation](#33-transfer-process-initiation)
+
 Once the **asset has been created and published** into the dataspace, it becomes **discoverable** and **accessible** to recipients who belong to the **Participant Group** defined in the `accessDefinition` field during asset creation.
 
 This asset represents the **usage data report**, and access to it follows the standardized **data sharing principles** defined by the **Eclipse Dataspace Components (EDC)** framework.
@@ -605,6 +611,7 @@ If the negotiation is successful, the process advances to the **data transfer** 
 The following sections will detail each step—**catalog discovery**, **contract negotiation**, and **data transfer**—with example API requests and UI screenshots for clarity.
 
 ## 3.1. Fetching the catalog
+
 
 > [!NOTE]
 > ⚠️ **Important:** Authentication is required to complete this. See how it to do it  [in step 1](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/Data-spaces-participants-User-Guide#1-authentication-and-token-retrieval)
