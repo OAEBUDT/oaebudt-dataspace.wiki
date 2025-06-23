@@ -597,6 +597,8 @@ Sections
 - [3.1 Fetching Catalog ](#31-fetching-the-catalog)
 - [3.2. Contract Negotiation and Agreement](#32-contract-negotiation-and-agreement)
 - [3.3. Transfer Process Initiation](#33-transfer-process-initiation)
+- [3.4. Retrieve Endpoint Data Reference (EDR)](#34-retrieve-endpoint-data-reference-edr)
+- [3.5. Fetch the Usage Data Report](#35-fetch-the-usage-data-report)
 
 Once the **asset has been created and published** into the dataspace, it becomes **discoverable** and **accessible** to recipients who belong to the **Participant Group** defined in the `accessDefinition` field during asset creation.
 
