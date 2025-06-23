@@ -592,14 +592,6 @@ If you paste the API request into **Postman**, it becomes much easier to update 
 
 # 3. Report Consumption
 
-
-Sections 
-- [3.1 Fetching Catalog ](#31-fetching-the-catalog)
-- [3.2. Contract Negotiation and Agreement](#32-contract-negotiation-and-agreement)
-- [3.3. Transfer Process Initiation](#33-transfer-process-initiation)
-- [3.4. Retrieve Endpoint Data Reference (EDR)](#34-retrieve-endpoint-data-reference-edr)
-- [3.5. Fetch the Usage Data Report](#35-fetch-the-usage-data-report)
-
 Once the **asset has been created and published** into the dataspace, it becomes **discoverable** and **accessible** to recipients who belong to the **Participant Group** defined in the `accessDefinition` field during asset creation.
 
 This asset represents the **usage data report**, and access to it follows the standardized **data sharing principles** defined by the **Eclipse Dataspace Components (EDC)** framework.
@@ -611,6 +603,14 @@ After discovering the dataspace, if a recipient decides they want access to a sp
 If the negotiation is successful, the process advances to the **data transfer** stage. During this step, the recipient’s connector is responsible for retrieving the report directly from the data publisher’s source system.
 
 The following sections will detail each step—**catalog discovery**, **contract negotiation**, and **data transfer**—with example API requests and UI screenshots for clarity.
+
+**Upcoming Content**
+- [3.1 Fetching Catalog ](#31-fetching-the-catalog)
+- [3.2. Contract Negotiation and Agreement](#32-contract-negotiation-and-agreement)
+- [3.3. Transfer Process Initiation](#33-transfer-process-initiation)
+- [3.4. Retrieve Endpoint Data Reference (EDR)](#34-retrieve-endpoint-data-reference-edr)
+- [3.5. Fetch the Usage Data Report](#35-fetch-the-usage-data-report)
+
 
 ## 3.1. Fetching the catalog
 
