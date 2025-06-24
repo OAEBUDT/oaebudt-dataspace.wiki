@@ -649,6 +649,12 @@ curl --location 'https://<your-participant-domain-name>/api/catalog/v1alpha/cata
 }' | jq
 ```
 
+**Key Fieds to fill** 
+| Field                         | Description                                                               | Example Value                          | Obtained From                          |
+|------------------------------|---------------------------------------------------------------------------|----------------------------------------|----------------------------------------|
+| `<your-participant-domain-name>       | Your domain name                       | `company.think-it.io`| Initial data shared |
+
+
 ⚠️ **Important:** As a recipient, do **not** forget to set your authorization token in the **Authorization** tab within Postman after obtaining it, as described here: [Authorization](https://github.com/OAEBUDT/oaebudt-dataspace/wiki/User-guide#authentication-and-token-retrieval).  
 Authentication is handled the same way for both publishers and recipients.
 
