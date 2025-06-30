@@ -120,6 +120,10 @@ You should receive a response similar to what you'd see in the terminal:
 
 [![Token Response](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)
 
+> [!TIP]
+> You can either use Postman for the rest of this guide or use the CLI commands 
+
+
 # 2. Report Publishing
 
 This section explains how a participant in the **OAEBUDT dataspace** uses the APIs of their connector to publish a report. It covers the full process—from preparing the report and creating an asset that describes it, to pushing the asset into the dataspace so that it becomes discoverable by other participants through federated catalog queries.
