@@ -107,32 +107,24 @@ To use the web version without installing anything:
 In order make using Postman easier, we have created a collection that you can import using [this file](https://github.com/OAEBUDT/oaebudt-dataspace/blob/develop/connector/deployment/assets/postman/OAEBUDT-IDS.postman_collection.json). 
 
 
-
-4. Click **"New Request"** to start creating your API call. This opens the request editor:
-
-[![Request Editor](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27)](https://github.com/user-attachments/assets/4d3a8051-ae34-4ba8-ac98-1f250aabad27). 
-
 Once the file is downloaded follow watch the video below to see how to download it 
 
 [![Import A Postman Collection JSON](https://img.youtube.com/vi/9E4oULuhwrA/maxresdefault.jpg)](https://www.youtube.com/watch?v=9E4oULuhwrA)
 
 
-5. Paste your API request into the request editor's URL and body sections.
+Following that step would auto add all the API endpoints that are contained for the rest of the document
 
-> ⚠️ **Important:** Make sure to **replace all placeholders** (`<your-username>`, `<your-client-id>`, etc.) with your actual credentials and information. Do not use the example snippet as-is—it's just a reference.
 
-[![Parameter Replacement](https://github.com/user-attachments/assets/f4a8149d-ea4f-4ccf-8f09-6f242e02594b)](https://github.com/user-attachments/assets/f4a8149d-ea4f-4ccf-8f09-6f242e02594b)
+6. To Authenticate for example navigate to `Authentication > Token Retrieval` in the postman collection, fill relevant fields and click on **Send**
 
-6. After pasting the request, Postman will auto-fill relevant fields, especially under the **Body** tab, based on the parameters in the API snippet.
-
-7. Click **Send** to execute the request. Postman will contact the Keycloak identity provider and return your access token.
+> ⚠️ [!NOTE] Make sure to **replace all placeholders** (`<your-username>`, `<your-client-id>`, etc.) with your actual credentials and information. Do not use the example snippet as-is—it's just a reference.
 
 You should receive a response similar to what you'd see in the terminal:
 
 [![Token Response](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)](https://github.com/user-attachments/assets/f2456677-531f-44ac-b2bb-fef036b49d00)
 
 > [!TIP]
-> You can either use Postman for the rest of this guide or use the CLI commands 
+> You can either use Postman for the rest of this guide or use the CLI commands. Each endpoint that we would show is contained in the postman collection
 
 
 # 2. Report Publishing
