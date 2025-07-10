@@ -114,6 +114,13 @@ Once the file is downloaded follow watch the video below to see how to download 
 
 Following that step would auto add all the API endpoints that are contained for the rest of the document
 
+5. Set env variables on Postman
+
+You would need to set env variables on postman like the `DOMAIN_NAME`, `REALM_NAME` etc. 
+
+These values have been shared with you in your setup configuration
+
+Follow [this guide](https://www.youtube.com/watch?v=UgqlNgHrD6M) to see how to do it 
 
 6. To Authenticate for example navigate to `Authentication > Token Retrieval` in the postman collection, fill relevant fields and click on **Send**
 
