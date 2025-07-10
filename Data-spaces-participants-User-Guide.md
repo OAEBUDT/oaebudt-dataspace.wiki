@@ -117,7 +117,8 @@ Following that step would auto add all the API endpoints that are contained for 
 
 6. To Authenticate for example navigate to `Authentication > Token Retrieval` in the postman collection, fill relevant fields and click on **Send**
 
-> ⚠️ [!NOTE] Make sure to **replace all placeholders** (`<your-username>`, `<your-client-id>`, etc.) with your actual credentials and information. Do not use the example snippet as-is—it's just a reference.
+> [!NOTE] 
+> Make sure to **replace all placeholders** (`<your-username>`, `<your-client-id>`, etc.) with your actual credentials and information. Do not use the example snippet as-is—it's just a reference.
 
 You should receive a response similar to what you'd see in the terminal:
 
