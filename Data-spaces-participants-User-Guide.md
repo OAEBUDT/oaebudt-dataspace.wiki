@@ -35,7 +35,7 @@ In the **OAEBUDT Dataspace**, each **Participant** (an organization or instituti
 - **One Participant → One Connector**  
 - **One Connector → One Participant**
 
-> ⚠️ **Note:** While **EDC (Eclipse Dataspace Connector)** allows organizations to have multiple connectors (e.g., for different departments), The **OAEBUDT Dataspace** is designed to restrict each organization to **one connector only**.
+> ⚠️ **Note:** While **EDC (Eclipse Dataspace Connector)** allows organizations to have multiple connectors (e.g., for different departments), The **OAEBUDT Dataspace** is currently designed to restrict each organization to **one connector only**.
 
 A **DID (Decentralized Identifier)** represents the identity of a Participant. Since the connector belongs to only one participant, the DID also **implicitly identifies the connector** in this context.
 
@@ -62,7 +62,7 @@ In addition, the following configuration details are needed:
 - **Grant Type** – always set to `password`
 - **Token Endpoint URL** – including the participant’s dataspace domain name
 
-> ℹ️ The Think-it Team is responsible for securely distributing all required credentials and configuration details to each participant.
+> ℹ️ The Think-it Team is responsible for securely distributing all required credentials and configuration details to each participant during the POC.
 
 ## 1.1. Token Retrieval Using `curl` and `jq`
 
