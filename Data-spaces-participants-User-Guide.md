@@ -102,7 +102,7 @@ To use the web version without installing anything:
 
 [![Postman Home](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)](https://github.com/user-attachments/assets/5fca79a7-b9c1-4a38-a796-41436a18a45f)
 
-4. Import Postman Collection
+### 4. Import Postman Collection
 
 In order make using Postman easier, we have created a collection that you can import using [this file](https://github.com/OAEBUDT/oaebudt-dataspace/blob/develop/connector/deployment/assets/postman/OAEBUDT-IDS.postman_collection.json). 
 
